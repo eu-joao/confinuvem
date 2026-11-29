@@ -125,8 +125,8 @@ O saldo final de cada mês corresponde ao saldo inicial somado ao resultado daqu
 
 | Indicador | Total em 12 meses |
 |---|---:|
-| Receita de migração | R$ 54.158,40 |
-| Receita de suporte | R$ 14.621,60 |
+| Receita de migração | R$ 52.460,00 |
+| Receita de suporte | R$ 16.320,00 |
 | **Entradas totais** | **R$ 68.780,00** |
 | Custos fixos | R$ 99.686,88 |
 | Infraestrutura | R$ 2.702,88 |
