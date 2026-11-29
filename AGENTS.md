@@ -4,7 +4,7 @@
 
 - Antes de alterar arquivos, consulte `README.md`, `CONTRIBUTING.md` e os documentos diretamente relacionados à tarefa.
 - Siga o escopo e os critérios de aceite da issue ou solicitação. Não implemente trabalho adicional por iniciativa própria.
-- Labels de prioridade, inclusive `P1`, não são autorização para iniciar trabalho sem solicitação ou supervisão humana.
+- Quando uma tarefa for delegada a um agente de IA, a pessoa que a delegou continua responsável por acompanhar a execução e revisar o resultado. A delegação não transfere ao agente a responsabilidade pela qualidade e adequação das alterações.
 - Mantenha as alterações pequenas, coesas e fáceis de revisar. Não produza conteúdo ou arquivos em massa sem necessidade explícita.
 - Se houver ambiguidade, conflito com a documentação ou necessidade de ampliar significativamente o escopo, pare e solicite orientação antes de implementar.
 
