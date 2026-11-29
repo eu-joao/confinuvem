@@ -64,7 +64,7 @@ A VPS de 4 GB é uma referência inicial para uma operação pequena com quatro 
 - Horas de implantação, análise humana, suporte e administração.
 - Custos fixos gerais já registrados no plano de marketing.
 
-O plano de marketing registra custo fixo total de R$ 8.307,24/mês. Esse valor não foi somado novamente nesta seção. A equipe deve conferir se os R$ 150,00 previstos para licenças de software já contemplam algum item desta estimativa, evitando duplicidade.
+O plano de marketing registra custo fixo total de R$ 8.307,24/mês. Esse valor não foi somado novamente nesta seção. Na projeção de fluxo de caixa, os custos fixos e a infraestrutura são somados separadamente, assumindo que não há sobreposição. A equipe deve confirmar se os R$ 150,00 previstos para licenças de software já contemplam algum item desta estimativa, evitando duplicidade.
 
 ## 5. Fontes de preços
 
