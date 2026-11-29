@@ -86,9 +86,9 @@ Os preços sugeridos foram arredondados para valores comerciais simples. São re
 
 | Plano | Capacidade de referência | Acompanhamento humano estimado |
 |---|---|---:|
-| Essencial — R$ 119/mês | 1 ambiente; até 50 GB de dados originais para backup | Até 1 h/mês |
-| Padrão — R$ 179/mês | 1 ambiente; até 100 GB de dados originais para backup | Até 2 h/mês |
-| Ampliado — R$ 299/mês | Até 2 ambientes; até 200 GB de dados originais para backup no total | Até 4 h/mês |
+| Essencial — R$ 119/mês | 1 ambiente; até 50 GB de dados originais para backup | 1 h/mês de esforço estimado |
+| Padrão — R$ 179/mês | 1 ambiente; até 100 GB de dados originais para backup | 2 h/mês de esforço estimado |
+| Ampliado — R$ 299/mês | Até 2 ambientes; até 200 GB de dados originais para backup no total | 4 h/mês de esforço estimado |
 
 Todos os planos incluem acesso aos dashboards e aos indicadores definidos no escopo funcional. As faixas diferenciam capacidade acompanhada e esforço de análise, não prometem disponibilidade ou resposta em horários específicos. O que exceder os limites deve ser revisto com o cliente e pode exigir ajuste de plano ou orçamento adicional. Não se deve executar cobrança automática de excedentes sem regra contratual previamente aprovada.
 
