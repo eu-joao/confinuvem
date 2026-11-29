@@ -14,9 +14,9 @@ O plano de marketing (identidade visual, precificação, distribuição e promo�
 
 ## Missão, visão e competência essencial
 
-**Missão:** Prestação de consultoria para empresas na migração de banco de dados físico para armazenamento em nuvem com segurança, confiabilidade e redundância. Consultoria para migração de documentos internos para soluções em nuvem.
+**Missão:** Oferecer serviços de avaliação, planejamento e execução da migração de bancos de dados e documentos internos para a nuvem, além de capacitação e suporte pós-migração, com foco em segurança, confiabilidade e redundância.
 
-**Visão:** Ser referência em migração segura e modernização de sistemas internos para nuvem, com abordagem integrada.
+**Visão:** Ser referência em serviços de migração segura e modernização de sistemas internos para nuvem, com uma oferta que permita contratações por etapa ou de forma integrada.
 
 **Competência essencial:** Abordagem com ferramentas de segurança, suporte remoto pós-migração, capacitação de funcionários, processo simplificado e confiável na digitalização e modernização de sistemas internos da empresa.
 
@@ -32,7 +32,7 @@ Apresente aqui uma análise ambiental que aborde pelo menos **três** caracterí
 
 ## Clientes em potencial
 
-Empresas pequenas que possuem bancos de dados físicos e documentos internos e desejam migrar para armazenamento em nuvem com foco em segurança e redundância.
+Pequenas empresas que possuem bancos de dados e documentos internos e precisam avaliar seu ambiente, planejar ou executar uma migração para a nuvem, capacitar suas equipes ou obter suporte após a migração.
 
 ## Concorrentes em potencial (tabela)
 
@@ -51,11 +51,11 @@ Empresas pequenas que possuem bancos de dados físicos e documentos internos e d
 
 ## Análise SWOT
 
-**Forças:** Processo simplificado e confiável, abordagem com ferramentas de segurança, pacote completo (migração + capacitação + suporte), fidelização com descontos progressivos.
+**Forças:** Portfólio organizado em cinco serviços — avaliação, planejamento, execução da migração, capacitação e suporte pós-migração — que podem ser contratados por etapa ou de forma integrada; processo simplificado e abordagem com ferramentas de segurança.
 
 **Fraquezas:** Empresa nova, sem marca consolidada nem histórico de clientes no mercado; equipe enxuta, o que limita a capacidade de atender vários clientes simultaneamente nas fases iniciais; dependência de fornecedores terceirizados de tecnologia (Google, AWS, Veeam, Acronis, Thales, HashiCorp), com preços praticados majoritariamente em dólar e sujeitos a variação cambial; ausência de estrutura própria de suporte 24/7 no início da operação.
 
-**Oportunidades:** Demanda por migração para nuvem, capacitação de equipes.
+**Oportunidades:** Demanda por migração para nuvem, avaliação e planejamento de ambientes, capacitação de equipes e suporte pós-migração.
 
 **Ameaças:** Concorrência de plataformas já consolidadas que empacotam migração, segurança e suporte em soluções prontas, como NeonDB e Supabase, além do risco de grandes provedores de nuvem (Google, AWS) passarem a oferecer migração assistida diretamente ao cliente final, dispensando o intermediário; ambiente regulatório mais rigoroso da LGPD, com a ANPD atuando como agência reguladora e ampliando a fiscalização, o que eleva o custo de conformidade da consultoria; ameaças de cibersegurança (ransomware, vazamento de dados) que podem gerar responsabilização contratual da empresa perante os clientes; instabilidade cambial que encarece o custo dos fornecedores internacionais contratados.
 
@@ -63,18 +63,18 @@ Empresas pequenas que possuem bancos de dados físicos e documentos internos e d
 
 Baseado no Protocolo de Migração e correções:
 
-- **What (O quê):** Migração de bancos de dados físicos e documentos internos para nuvem (Google, AWS), com capacitação e suporte. Contrato com modalidade de pagamento definida e fluxo de receita único. Orçamento interno da empresa especificado. Remuneração via pró-labore.
-- **Why (Por quê):** Segurança, confiabilidade, redundância e suporte pós-migração. Processo de assinatura claro para o serviço completo.
+- **What (O quê):** Oferta de cinco serviços: avaliação do ambiente, planejamento da migração, execução da migração, capacitação da equipe e suporte pós-migração. Os serviços podem ser contratados individualmente ou em conjunto, conforme as necessidades do cliente.
+- **Why (Por quê):** Permitir que pequenas empresas contratem as etapas de que precisam, mantendo segurança, confiabilidade e redundância durante a migração e no uso do ambiente em nuvem.
 - **Where (Onde):** Servidores online com mecanismos de segurança e redundância.
 - **When (Quando):** Conforme cronograma elaborado no planejamento.
 - **Who (Quem):** Equipe de consultoria, fornecedores Google e AWS, funcionários internos (capacitação).
 - **How (Como):**
-    1. Avaliação do ambiente atual, requisitos de segurança e volume de dados.
-    2. Planejamento: escolha de fornecedores, definição de ferramentas de segurança, elaboração de cronograma e orçamento interno.
-    3. Execução: transferência de dados para servidores em nuvem com mecanismos de redundância. Implementação de soluções integradas.
-    4. Capacitação: treina funcionários em boas práticas de segurança e uso das ferramentas.
-    5. Suporte: oferece suporte remoto contínuo. Aplica descontos progressivos em manutenção conforme fidelização.
-- **How much (Quanto):** Orçamento interno da empresa; fluxo de receita único; pró-labore. Custo fixo mensal estimado de R$ 8.307,24 (administrativas R$ 710,00; marketing R$ 400,00; pró-labore de 4 sócios a R$ 1.621,00 mais INSS de 11%, R$ 7.197,24), capacidade de 336 h produtivas por mês e preço da hora básica de R$ 52,46 (markup de 30%). Detalhes em [plano-de-marketing.md](plano-de-marketing.md).
+    1. **Avaliação do ambiente:** levantamento dos bancos de dados, documentos, infraestrutura e necessidades do cliente.
+    2. **Planejamento da migração:** definição da estratégia, dos recursos necessários e do cronograma.
+    3. **Execução da migração:** transferência dos dados e documentos previstos no planejamento aprovado.
+    4. **Capacitação da equipe:** orientação sobre utilização do ambiente e boas práticas de segurança.
+    5. **Suporte pós-migração:** acompanhamento e auxílio conforme o escopo acordado.
+- **How much (Quanto):** Orçamento interno da empresa e remuneração via pró-labore. Custo fixo mensal estimado de R$ 8.307,24 (administrativas R$ 710,00; marketing R$ 400,00; pró-labore de 4 sócios a R$ 1.621,00 mais INSS de 11%, R$ 7.197,24), capacidade de 336 h produtivas por mês e preço da hora básica de R$ 52,46 (markup de 30%). Detalhes em [plano-de-marketing.md](plano-de-marketing.md).
 
 ## Referências bibliográficas
 
