@@ -38,16 +38,24 @@ Logomarca: nuvem azul com símbolo de verificação (segurança e confiança) e 
 
 “Confiança na nuvem”
 
-## 3.2 Descrição do produto/serviço
+## 3.2 Descrição dos produtos e serviços
 
-O principal serviço é o **Pacote Integrado de Migração Segura e Modernização em Nuvem (Protocolo ConfiNuvem)**: consultoria completa, ponta a ponta, para pequenas e médias empresas que possuem bancos de dados físicos e documentos internos e precisam migrá-los para provedores de nuvem (Google Cloud, AWS e arquiteturas integradas como Supabase e NeonDB), com segurança, confiabilidade e redundância. Veja as etapas em [protocolo-de-migracao-e-atividades-chave.md](protocolo-de-migracao-e-atividades-chave.md).
+A ConfiNuvem oferece cinco serviços relacionados à avaliação, ao planejamento, à migração e ao uso seguro de ambientes em nuvem. Eles podem ser contratados individualmente, quando as informações e condições necessárias estiverem disponíveis, ou combinados em uma contratação integrada.
+
+1. **Avaliação do ambiente:** levantamento do ambiente atual, dos bancos de dados, dos documentos, dos requisitos e das necessidades do cliente. Entrega um diagnóstico que orienta as próximas etapas. Não inclui a execução da migração.
+2. **Planejamento da migração:** definição da estratégia, dos recursos necessários e do cronograma de migração, considerando os resultados da avaliação. Entrega um plano para orientar a execução. Não inclui a realização da migração.
+3. **Execução da migração:** transferência dos bancos de dados e documentos definidos no planejamento para o ambiente em nuvem, com verificações pertinentes ao escopo aprovado. A execução depende de um planejamento previamente aprovado.
+4. **Capacitação da equipe:** orientação dos colaboradores sobre a utilização do ambiente e as boas práticas de segurança relacionadas ao serviço contratado. Pode ser contratada separadamente e é recomendada após a migração.
+5. **Suporte pós-migração:** acompanhamento e auxílio ao cliente após a migração, conforme as necessidades e o escopo acordado. Não se confunde com a execução de novas migrações ou com a contratação de serviços adicionais.
+
+A contratação integrada reúne os serviços necessários ao projeto, seguindo a sequência de avaliação, planejamento, execução, capacitação e suporte. A contratação individual permite atender clientes que necessitem de uma etapa específica ou que já disponham de informações e estruturas equivalentes às produzidas nas etapas anteriores.
 
 Diferenciais frente aos concorrentes:
 
-- **Entrega completa (migração + capacitação + suporte):** NeonDB e Supabase oferecem guias e documentação de migração, mas não informam treinamento formal incluído nos planos comuns (NEON, 2026; SUPABASE, 2026). A ConfiNuvem treina, presencial ou remotamente, os funcionários do cliente em boas práticas de segurança e operação diária.
-- **Processo simplificado em cinco etapas:** avaliação, planejamento, execução, capacitação e suporte, com cronograma e orçamento definidos antes da execução.
-- **Segurança e redundância:** ferramentas de backup e proteção cibernética, criptografia e gerenciamento de segredos, e o Google Cloud Migration Center no planejamento da migração.
-- **Suporte remoto pós-migração:** acompanhamento contínuo, com descontos progressivos na manutenção e no suporte conforme os anos de contrato (fidelização).
+- **Serviços organizados por etapa:** o cliente pode identificar o objetivo e a entrega de cada serviço, sem precisar contratar automaticamente todas as etapas.
+- **Capacitação da equipe:** orientação presencial ou remota dos funcionários do cliente em boas práticas de segurança e operação diária.
+- **Segurança e redundância:** uso de ferramentas de backup e proteção cibernética, criptografia e gerenciamento de segredos, conforme as necessidades do projeto.
+- **Acompanhamento pós-migração:** possibilidade de contratar suporte após a conclusão da migração.
 
 ## 3.3 Estratégia de precificação
 
