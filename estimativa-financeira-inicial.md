@@ -1,141 +1,83 @@
 # Estimativa financeira inicial
 
-> Documento de planejamento. Os valores abaixo são estimativas reproduzíveis com as premissas registradas, não cotações vinculantes nem preços comerciais aprovados.
+> Estimativa de infraestrutura para iniciar a operação da ConfiNuvem com quatro integrantes e quatro clientes. Os valores são referências de planejamento, não cotações vinculantes.
 
-## 1. Premissas de planejamento
+## 1. Estrutura considerada
 
-| Premissa | Referência adotada | Observação |
-|---|---:|---|
-| Equipe | 4 pessoas | Integrantes atuais do projeto; sem novas contratações neste cenário. |
-| Clientes | 1, 4 e 10 | Três cenários de crescimento para dimensionar custos. |
-| Ambientes monitorados | 1 por cliente | Unidade mínima de planejamento; ambientes adicionais alteram o consumo. |
-| Dados originais para backup | 50 GB por cliente | Hipótese de baixo custo para simulação, não uma média comprovada de mercado. |
-| Alteração diária dos dados | 1% do volume original | Hipótese simplificadora para estimar crescimento do repositório. |
-| Retenção | 30 dias | Backups diários; não inclui retenção mensal/anual de arquivo. |
-| Margem técnica | 20% | Reserva para overhead do repositório. |
-| Câmbio de referência | US$ 1 = R$ 5,5430 | PTAX de venda de 27/11/2026; referência interna, não taxa garantida na fatura. |
-| Região AWS | São Paulo (sa-east-1) | S3 Standard a US$ 0,0405 por GB-mês, conforme referência consultada. |
+A proposta combina uma infraestrutura central pequena com componentes instalados nos ambientes dos clientes:
 
-A hipótese de 50 GB por cliente deve ser substituída por medições dos primeiros ambientes atendidos. O volume real depende do tamanho dos dados, da taxa de alteração, da deduplicação do Restic, da retenção e dos testes de restauração.
-
-### Cálculo do armazenamento
-
-Para cada cliente, a estimativa considera o volume inicial mais 30 dias de alterações diárias, com margem de 20%:
-
-`Repositório estimado = (volume original + volume original × 1% × 30) × 1,20`
-
-No cenário-base de 50 GB:
-
-`(50 + 50 × 0,01 × 30) × 1,20 = 78 GB por cliente`
-
-O valor é uma aproximação de planejamento. A deduplicação do Restic pode reduzir o crescimento efetivo, enquanto retenções maiores, grandes alterações ou dados pouco compressíveis podem elevá-lo.
-
-## 2. Arquitetura inicial de menor custo
-
-| Área | Solução de referência | Tratamento financeiro inicial |
+| Componente | Onde funciona | Solução |
 |---|---|---|
-| Repositórios e DevOps | GitHub Free | R$ 0 para os quatro integrantes, respeitados os limites do plano. |
-| CI/CD e IaC | GitHub Actions, OpenTofu e Ansible Core | Sem servidor permanente dedicado; uso dos runners hospedados pelo GitHub dentro da franquia disponível. |
-| Monitoramento e dashboards | Grafana Cloud Free + coletores no ambiente de cada cliente | R$ 0 enquanto ingestão e retenção permanecerem nos limites do plano. Validar isolamento entre clientes e consumo real em piloto. |
-| Telemetria | OpenTelemetry | Software sem custo de licença; processamento e backend dependem do volume e do destino. |
-| Backup | Restic + AWS S3 Standard | Restic sem licença; armazenamento e operações AWS cobrados por consumo. |
-| Segredos | AWS Secrets Manager | Serviço gerenciado, evitando operar inicialmente um cluster próprio de OpenBao. |
-| Gerenciamento de segredos futuro | OpenBao | Alternativa open source a reavaliar quando houver capacidade operacional para manter alta disponibilidade e recuperação segura. |
+| Repositórios e DevOps | Equipe ConfiNuvem | GitHub Free |
+| CI/CD e infraestrutura como código | GitHub Actions | Runners hospedados pelo GitHub, OpenTofu e Ansible Core |
+| Monitoramento e dashboards | Uma VPS central | Prometheus e Grafana |
+| Coleta de métricas e telemetria | Cada ambiente de cliente | OpenTelemetry Collector, enviando dados à infraestrutura central |
+| Backup | Cada ambiente de cliente | Restic, enviando backups criptografados para o AWS S3 |
+| Gerenciamento de segredos | Serviço gerenciado AWS | AWS Secrets Manager |
 
-A coleta deve ocorrer nos ambientes dos clientes, com credenciais e permissões segregadas. Para o backup, prever repositórios/buckets e políticas de acesso separados por cliente. Não concentrar dados de clientes em um único conjunto de credenciais compartilhadas.
+Assim, não é necessário manter uma estrutura completa de monitoramento em cada cliente. Os coletores ficam nos ambientes individuais e enviam os dados para a VPS central, onde Prometheus armazena as métricas e Grafana apresenta os dashboards. A VPS atende inicialmente os quatro clientes.
 
-A estimativa não inclui uma VPS central: a proposta inicial é evitar hospedar Prometheus, Grafana e OpenBao em uma única máquina. O Grafana Cloud Free é uma hipótese de partida, não uma garantia de que o plano gratuito atenderá a todos os clientes. A necessidade de plano pago ou infraestrutura própria só poderá ser decidida após medir ingestão, retenção, isolamento e requisitos de disponibilidade.
+O Restic executa os backups em cada ambiente, mas o armazenamento fica na AWS. Cada cliente deve ter repositório e credenciais separados, evitando compartilhamento de acesso aos dados.
 
-## 3. Custos de referência da infraestrutura
+## 2. Premissas de cálculo
 
-| Serviço | Plano/consumo de referência | Custo estimado |
+| Premissa | Valor adotado |
+|---|---:|
+| Integrantes | 4 |
+| Clientes atendidos | 4 |
+| Ambientes monitorados | 1 por cliente |
+| Dados originais para backup | 50 GB por cliente |
+| Alteração diária estimada | 1% do volume original |
+| Retenção | 30 dias |
+| Margem técnica para armazenamento | 20% |
+| Região AWS | São Paulo (sa-east-1) |
+| Câmbio de referência | US$ 1 = R$ 5,5430 |
+
+Os 50 GB por cliente são uma hipótese simples para o planejamento inicial, não uma média de mercado. O consumo real deverá ser ajustado conforme os primeiros ambientes atendidos.
+
+O repositório estimado por cliente considera o volume original, 30 dias de alterações e uma margem de 20%:
+
+`(50 GB + 50 GB × 1% × 30) × 1,20 = 78 GB`
+
+Para quatro clientes, a estimativa é de 312 GB armazenados no S3.
+
+## 3. Custos mensais estimados
+
+| Item | Referência | Custo mensal |
 |---|---|---:|
-| GitHub | Free, 4 integrantes | R$ 0/mês |
-| GitHub | Team, alternativa para 4 integrantes | R$ 88,69/mês (US$ 16); R$ 1.064,26/ano |
-| Grafana Cloud | Free, dentro dos limites | R$ 0/mês |
-| Grafana Cloud | Pro, valor inicial publicado | A partir de R$ 105,32/mês (US$ 19) + consumo |
-| Restic, OpenTelemetry, OpenBao, OpenTofu e Ansible Core | Software open source | R$ 0 em licenças |
-| AWS Secrets Manager | 10 segredos a US$ 0,40/segredo/mês | R$ 22,17/mês; R$ 266,04/ano |
-| AWS S3 Standard | US$ 0,0405/GB-mês em São Paulo | Variável conforme armazenamento |
+| GitHub Free | 4 integrantes | R$ 0,00 |
+| VPS AWS Lightsail | Linux, 4 GB RAM, 2 vCPU, 80 GB SSD e 4 TB de transferência | R$ 133,03 |
+| AWS S3 Standard | 312 GB × US$ 0,0405/GB-mês | R$ 70,04 |
+| AWS Secrets Manager | 10 segredos × US$ 0,40/mês | R$ 22,17 |
+| Prometheus, Grafana, OpenTelemetry, Restic, OpenTofu e Ansible Core | Software sem custo de licença | R$ 0,00 |
+| **Total estimado** | | **R$ 225,24/mês** |
 
-O cálculo do Secrets Manager considera dez segredos no total para a operação inicial. Credenciais adicionais por cliente, chamadas de API e outros recursos podem aumentar o custo. A quantidade deve ser revista quando o desenho de isolamento e a gestão de credenciais estiverem definidos.
+**Custo anual estimado: R$ 2.702,88.**
 
-Não foi aplicado desconto anual ao GitHub Team ou ao Grafana Pro: usar 12 vezes o valor mensal até que uma condição anual específica seja confirmada. O plano gratuito do GitHub e do Grafana não deve ser tratado como ilimitado.
+A VPS de 4 GB é uma referência inicial para uma operação pequena com quatro clientes e retenção moderada. O consumo de CPU, memória, disco e telemetria deve ser acompanhado para verificar se ela comporta a carga real. O valor não inclui crescimento de infraestrutura.
 
-## 4. Cenários de crescimento
+## 4. O que não está incluído
 
-Os três cenários abaixo usam 50 GB originais por cliente, resultando em 78 GB estimados de repositório por cliente. O custo do Secrets Manager permanece como hipótese fixa de dez segredos no total; o S3 varia com a quantidade de clientes.
+- Requisições, recuperação, restauração, transferência excedente e impostos da AWS.
+- Aumento do volume de backups ou da retenção.
+- Hospedagem, banco de dados e domínio da plataforma própria ConfiNuvem, caso não sejam atendidos pela VPS estimada.
+- Horas de implantação, análise humana, suporte e administração.
+- Custos fixos gerais já registrados no plano de marketing.
 
-| Cenário | Clientes | Repositório S3 estimado | S3/mês | Secrets Manager/mês | Total/mês | Total/ano |
-|---|---:|---:|---:|---:|---:|---:|
-| Inicial | 1 | 78 GB | R$ 17,51 | R$ 22,17 | **R$ 39,68** | **R$ 476,16** |
-| Base | 4 | 312 GB | R$ 70,04 | R$ 22,17 | **R$ 92,21** | **R$ 1.106,54** |
-| Crescimento | 10 | 780 GB | R$ 175,10 | R$ 22,17 | **R$ 197,27** | **R$ 2.367,28** |
+O plano de marketing registra custo fixo total de R$ 8.307,24/mês. Esse valor não foi somado novamente. A equipe deve conferir se os R$ 150,00 previstos para licenças de software já contemplam algum item desta estimativa, evitando duplicidade.
 
-O total representa somente armazenamento S3 e dez segredos no Secrets Manager. Não representa o custo total mensal da empresa nem o custo integral do serviço de acompanhamento.
+## 5. Fontes de preços
 
-### Sensibilidade ao volume de backup
-
-A tabela mostra como o armazenamento varia se cada cliente tiver 25 GB ou 100 GB de dados originais, mantendo as demais premissas:
-
-| Dados originais por cliente | Repositório estimado por cliente | 1 cliente (mês) | 4 clientes (mês) | 10 clientes (mês) |
-|---:|---:|---:|---:|---:|
-| 25 GB | 39 GB | R$ 30,93 | R$ 57,19 | R$ 109,72 |
-| 50 GB | 78 GB | R$ 39,68 | R$ 92,21 | R$ 197,27 |
-| 100 GB | 156 GB | R$ 57,19 | R$ 162,25 | R$ 372,38 |
-
-Os totais da sensibilidade incluem os R$ 22,17/mês estimados para dez segredos. Os valores anuais são a multiplicação do custo mensal por 12, sem reajuste, variação cambial ou crescimento do consumo.
-
-## 5. Classificação preliminar dos custos para rateio
-
-| Item | Classificação inicial | Critério de atribuição |
-|---|---|---|
-| Armazenamento S3 de backup | Variável por cliente | Medir o armazenamento efetivamente consumido por repositório/cliente. |
-| Requisições, recuperação e transferência AWS | Variável por cliente ou por uso | Atribuir conforme logs de cobrança e operações identificáveis. |
-| Segredos e chamadas no Secrets Manager | Misto | Segredos exclusivos são diretos; segredos operacionais compartilhados são custo fixo da empresa. |
-| GitHub Free | Compartilhado/fixo, sem custo no cenário atual | Ferramenta interna da equipe; reavaliar se houver necessidade de plano pago. |
-| Grafana Cloud | Compartilhado e dependente de consumo | Ratear a parcela de plataforma entre clientes e atribuir ingestão/uso quando mensurável. |
-| OpenTelemetry, Restic, OpenTofu e Ansible Core | Sem custo de licença | Hospedagem, operação e horas de manutenção devem ser contabilizadas separadamente. |
-| Trabalho de implantação, análise e suporte humano | Variável conforme esforço | Registrar horas por cliente; não presumir que agentes eliminam o trabalho humano. |
-| Plataforma própria ConfiNuvem | Compartilhado/fixo mais consumo variável | Ainda sem custo de hospedagem definido; depende da arquitetura e do uso. |
-
-A classificação é preliminar e deve ser validada pela equipe na issue #9. Um mesmo fornecedor pode gerar custos de categorias diferentes. O rateio não deve duplicar despesas já incluídas nos custos fixos gerais do plano de negócios.
-
-## 6. Limites da estimativa
-
-Não estão incluídos nos totais dos cenários:
-
-- Requisições S3, transferência de dados, recuperação, restauração, impostos e eventuais ferramentas auxiliares da AWS.
-- Consumo de métricas, logs e traces acima dos limites gratuitos do Grafana Cloud.
-- Hospedagem, banco de dados, domínio, autenticação e manutenção da plataforma própria ConfiNuvem.
-- Infraestrutura de nuvem contratada diretamente pelo cliente.
-- Horas de implantação, monitoramento humano, suporte, atendimento a incidentes e administração.
-- Segredos adicionais, aumento de chamadas de API e outros recursos AWS.
-- Custos fixos gerais da empresa já descritos no plano de marketing.
-
-O plano de marketing registra custo fixo total de R$ 8.307,24/mês. Esse valor não foi somado aos cenários: antes de consolidar o orçamento total, a equipe deve conferir se os R$ 150,00 de licenças de software e outros itens já contemplam alguma ferramenta listada aqui, evitando dupla contabilização.
-
-## 7. Próximas decisões
-
-1. Medir o volume real de dados e a taxa de alteração em um ambiente piloto.
-2. Validar os limites do Grafana Cloud Free, incluindo segregação dos dados entre clientes.
-3. Definir o número e a finalidade dos segredos e como as credenciais serão isoladas.
-4. Confirmar os custos de requisições, transferência e restauração AWS com um teste de backup e restore.
-5. Decidir o critério de rateio de cada item na issue #9.
-6. Definir escopo, esforço humano, frequência de acompanhamento e níveis de atendimento antes de calcular preço de assinatura na issue #10.
-
-## 8. Fontes de preços e documentação
-
-Valores consultados em 29/11/2026, salvo quando indicada outra data:
+Valores consultados em 29/11/2026, salvo indicação diferente:
 
 - [GitHub — planos e preços](https://github.com/pricing)
-- [Grafana Cloud — preços](https://grafana.com/pricing/)
-- [Grafana Cloud — planos gratuitos](https://grafana.com/docs/grafana-cloud/account-management/billing-and-usage/)
-- [AWS — preços do Amazon S3](https://aws.amazon.com/s3/pricing/)
-- [AWS — preços do Secrets Manager](https://aws.amazon.com/secrets-manager/pricing/)
-- [Restic — documentação](https://restic.readthedocs.io/)
-- [OpenBao — documentação](https://openbao.org/docs/)
+- [AWS Lightsail — preços](https://aws.amazon.com/lightsail/pricing/)
+- [AWS S3 — preços](https://aws.amazon.com/s3/pricing/)
+- [AWS Secrets Manager — preços](https://aws.amazon.com/secrets-manager/pricing/)
+- [Prometheus — documentação](https://prometheus.io/docs/introduction/overview/)
+- [Grafana — documentação](https://grafana.com/docs/grafana/latest/)
 - [OpenTelemetry — documentação](https://opentelemetry.io/docs/)
+- [Restic — documentação](https://restic.readthedocs.io/)
 - [Banco Central — histórico de cotações PTAX](https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes)
 
-O preço S3 de US$ 0,0405/GB-mês em São Paulo foi obtido de consulta à tabela regional de preços da AWS em 12/10/2026. O câmbio de R$ 5,5430 usa a PTAX de venda de 27/11/2026. Ambos devem ser atualizados antes de uma decisão comercial ou contratação.
+O preço do S3 Standard em São Paulo foi estimado em US$ 0,0405/GB-mês, conforme consulta à tabela regional da AWS em 12/10/2026. O câmbio usa a PTAX de venda de 27/11/2026. Os valores devem ser atualizados antes de uma contratação.
