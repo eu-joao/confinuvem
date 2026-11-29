@@ -22,18 +22,20 @@ Essa lista representa o escopo inicial e poderá ser ampliada conforme as necess
 
 ## Arquitetura funcional
 
-A factory de agentes é organizada em agentes especializados, coordenados por um componente central. Os dados são obtidos por coletores conectados às ferramentas de monitoramento. Os resultados consolidados alimentam a plataforma e, quando necessário, são encaminhados à equipe humana.
+O acompanhamento começa nas ferramentas e nos serviços monitorados no ambiente do cliente. Coletores e integrações autorizadas obtêm dessas fontes métricas, eventos e alertas e os encaminham à factory de agentes.
+
+O agente coordenador recebe os dados coletados e distribui as análises entre os agentes especializados. Depois, consolida e classifica os resultados, que alimentam a plataforma ConfiNuvem e, quando necessário, são encaminhados à equipe humana.
 
 ```mermaid
 flowchart TD
-    A["Ambiente do cliente"] --> B["Coletores e integrações"]
+    A["Ferramentas e serviços monitorados<br/>no ambiente do cliente"] --> B["Coletores e integrações autorizadas"]
     B --> C["Agente coordenador"]
     C --> D1["Agente de backups"]
     C --> D2["Agente de disponibilidade"]
     C --> D3["Agente de armazenamento"]
     C --> D4["Agente de segurança"]
     C --> D5["Agente de ocorrências"]
-    D1 --> E["Consolidação e classificação"]
+    D1 --> E["Consolidação e classificação<br/>pelo coordenador"]
     D2 --> E
     D3 --> E
     D4 --> E
@@ -45,7 +47,7 @@ flowchart TD
 
 ### Componentes
 
-- **Coletores e integrações:** obtêm métricas, eventos e alertas das ferramentas utilizadas no ambiente do cliente.
+- **Coletores e integrações:** obtêm métricas, eventos e alertas das ferramentas e dos serviços monitorados, por meio de integrações autorizadas.
 - **Agentes especializados:** analisam os dados de uma área específica e identificam anomalias, falhas ou situações que merecem atenção.
 - **Agente coordenador:** distribui tarefas, consolida resultados, correlaciona ocorrências relacionadas, evita alertas duplicados e determina o encaminhamento adequado.
 - **Plataforma ConfiNuvem:** apresenta indicadores, estado do ambiente, alertas, histórico de ocorrências e ações registradas.
@@ -55,22 +57,25 @@ As verificações determinísticas e as regras das próprias ferramentas podem i
 
 ## Fluxo de acompanhamento
 
+O fluxo operacional segue a mesma sequência da arquitetura: os dados são coletados, o coordenador distribui as análises aos agentes especializados e consolida os resultados antes de definir o encaminhamento.
+
 ```mermaid
 flowchart TD
-    A["Coleta de dados"] --> B["Análise pelos agentes especializados"]
-    B --> C["Consolidação pelo coordenador"]
-    C --> D{"Qual é o nível de risco?"}
-    D -->|"Informativo ou baixo"| E["Registrar e atualizar indicadores"]
-    E --> F{"Há correção autorizada de baixo risco?"}
-    F -->|"Sim"| G["Executar correção permitida"]
-    F -->|"Não"| H["Manter registro e acompanhar"]
-    G --> I["Registrar resultado"]
-    H --> I
-    D -->|"Alto ou crítico"| J["Encaminhar para análise humana"]
-    J --> K["Equipe avalia e define a ação"]
-    K --> L["Contato proativo com o cliente, quando necessário"]
-    I --> M["Atualizar plataforma e histórico"]
-    L --> M
+    A["Coletores obtêm métricas,<br/>eventos e alertas"] --> B["Coordenador distribui<br/>as análises"]
+    B --> C["Agentes especializados<br/>analisam os dados"]
+    C --> D["Coordenador consolida<br/>e classifica os resultados"]
+    D --> E{"Qual é o nível de risco?"}
+    E -->|"Informativo ou baixo"| F["Registrar e atualizar indicadores"]
+    F --> G{"Há correção autorizada<br/>de baixo risco?"}
+    G -->|"Sim"| H["Executar correção permitida"]
+    G -->|"Não"| I["Manter registro e acompanhar"]
+    H --> J["Registrar resultado"]
+    I --> J
+    E -->|"Alto ou crítico"| K["Encaminhar para análise humana"]
+    K --> L["Equipe avalia e define a ação"]
+    L --> M["Contato proativo com o cliente,<br/>quando necessário"]
+    J --> N["Atualizar plataforma e histórico"]
+    M --> N
 ```
 
 O acompanhamento automatizado pode identificar e tratar ocorrências de menor risco dentro das permissões estabelecidas. Situações críticas são encaminhadas à equipe, que avalia o contexto e decide como agir.
