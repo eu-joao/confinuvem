@@ -46,7 +46,7 @@ A ConfiNuvem oferece cinco serviços relacionados à avaliação, ao planejament
 2. **Planejamento da migração:** definição da estratégia, dos recursos necessários e do cronograma de migração, considerando os resultados da avaliação. Entrega um plano para orientar a execução. Não inclui a realização da migração.
 3. **Execução da migração:** transferência dos bancos de dados e documentos definidos no planejamento para o ambiente em nuvem, com verificações pertinentes ao escopo aprovado. A execução depende de um planejamento previamente aprovado.
 4. **Capacitação da equipe:** orientação dos colaboradores sobre a utilização do ambiente e as boas práticas de segurança relacionadas ao serviço contratado. Pode ser contratada separadamente e é recomendada após a migração.
-5. **Suporte pós-migração:** acompanhamento e auxílio ao cliente após a migração, conforme as necessidades e o escopo acordado. Não se confunde com a execução de novas migrações ou com a contratação de serviços adicionais.
+5. **Suporte pós-migração:** acompanhamento proativo do ambiente após a migração, combinando verificações automatizadas, apresentação de indicadores em uma plataforma própria e análise humana das ocorrências críticas. O escopo funcional inicial está documentado em [acompanhamento-pos-migracao.md](acompanhamento-pos-migracao.md). Não se confunde com a execução de novas migrações ou com a contratação de serviços adicionais.
 
 A contratação integrada reúne os serviços necessários ao projeto, seguindo a sequência de avaliação, planejamento, execução, capacitação e suporte. A contratação individual permite atender clientes que necessitem de uma etapa específica ou que já disponham de informações e estruturas equivalentes às produzidas nas etapas anteriores.
 
