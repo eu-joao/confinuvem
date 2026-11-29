@@ -8,6 +8,10 @@ Slogan: "Confiança na nuvem".
 
 Este repositório não contém código. Ele reúne apenas documentação em Markdown: o plano de negócios, o plano de marketing e os materiais de apoio que os acompanham. O objetivo é manter tudo versionado, fácil de revisar e simples de editar em equipe.
 
+## Estratégia de branches
+
+O repositório adota Trunk-Based Development: `main` é a única branch permanente; alterações são desenvolvidas em branches curtas e descritivas e integradas por PRs diretamente em `main`. Consulte o [guia de contribuição](CONTRIBUTING.md) para as regras de branches, commits, PRs e triagem de issues.
+
 ## Estrutura
 
 ```text
@@ -37,4 +41,4 @@ Integrantes em ordem alfabética:
 
 ## Contribuindo
 
-As regras de trabalho (commits, integração na `main`, padrão de escrita) estão em [AGENTS.md](AGENTS.md) e valem tanto para a equipe quanto para agentes de IA.
+As regras de trabalho para a equipe e agentes de IA estão em [CONTRIBUTING.md](CONTRIBUTING.md) e [AGENTS.md](AGENTS.md).
