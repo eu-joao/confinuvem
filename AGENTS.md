@@ -12,7 +12,7 @@
 
 - Use Conventional Commits para os commits do repositório.
 - Adicione seu trailer de coautoria nos commits.
-- Sempre que fizer alterações, use uma branch curta e descritiva criada a partir de `main), conforme a estratégia de Trunk-Based Development documentada em `CONTRIBUTING.md`.
+- Sempre que fizer alterações, use uma branch curta e descritiva criada a partir de `main`, conforme a estratégia de Trunk-Based Development documentada em `CONTRIBUTING.md`.
 - Abra PRs diretamente para `main` e aguarde revisão humana.
 - Siga as convenções dos templates de issue, PR e documentação do repositório.
 - Ao trabalhar em uma issue ou PR, certifique-se de que esteja atribuída à conta do usuário solicitante ou, se o agente estiver atuando de forma 100% autônoma, à conta do agente. Se não estiver, atribua-a antes de prosseguir.
