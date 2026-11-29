@@ -36,11 +36,16 @@ flowchart TD
     B --> C3["Agente de armazenamento"]
     B --> C4["Agente de segurança"]
     B --> C5["Agente de ocorrências"]
-    C1 <--> D["Agente coordenador"]
-    C2 <--> D
-    C3 <--> D
-    C4 <--> D
-    C5 <--> D
+    C1 -->|"Relata resultados"| D["Agente coordenador"]
+    C2 -->|"Relata resultados"| D
+    C3 -->|"Relata resultados"| D
+    C4 -->|"Relata resultados"| D
+    C5 -->|"Relata resultados"| D
+    D -->|"Orienta e coordena"| C1
+    D -->|"Orienta e coordena"| C2
+    D -->|"Orienta e coordena"| C3
+    D -->|"Orienta e coordena"| C4
+    D -->|"Orienta e coordena"| C5
     C1 --> E["Plataforma ConfiNuvem"]
     C2 --> E
     C3 --> E
