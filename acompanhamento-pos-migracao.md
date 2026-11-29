@@ -30,28 +30,11 @@ O coordenador, portanto, não precisa intermediar toda a coleta ou análise: os 
 
 ```mermaid
 flowchart TD
-    A["Ferramentas e serviços monitorados<br/>no ambiente do cliente"] --> B["Coletores e integrações autorizadas"]
-    B --> C1["Agente de backups"]
-    B --> C2["Agente de disponibilidade"]
-    B --> C3["Agente de armazenamento"]
-    B --> C4["Agente de segurança"]
-    B --> C5["Agente de ocorrências"]
-    C1 -->|"Relata resultados"| D["Agente coordenador"]
-    C2 -->|"Relata resultados"| D
-    C3 -->|"Relata resultados"| D
-    C4 -->|"Relata resultados"| D
-    C5 -->|"Relata resultados"| D
-    D -->|"Orienta e coordena"| C1
-    D -->|"Orienta e coordena"| C2
-    D -->|"Orienta e coordena"| C3
-    D -->|"Orienta e coordena"| C4
-    D -->|"Orienta e coordena"| C5
-    C1 --> E["Plataforma ConfiNuvem"]
-    C2 --> E
-    C3 --> E
-    C4 --> E
-    C5 --> E
-    D --> E
+    A["Ferramentas e serviços monitorados"] --> B["Coletores e integrações"]
+    B --> C["Agentes especializados<br/>Backups · Disponibilidade · Armazenamento<br/>Segurança · Ocorrências"]
+    C -->|"Relatam resultados"| D["Agente coordenador"]
+    D -->|"Orienta e coordena"| C
+    D --> E["Plataforma ConfiNuvem"]
     D --> F["Equipe humana"]
     F --> E
 ```
