@@ -19,6 +19,7 @@ O repositório adota Trunk-Based Development: `main` é a única branch permanen
 ├── imagens/                                 # imagens usadas nos documentos (logo, diagramas)
 ├── acompanhamento-pos-migracao.md          # escopo funcional do suporte pós-migração
 ├── estimativa-financeira-inicial.md         # premissas e cenários iniciais de custos
+├── precificacao-suporte-pos-migracao.md     # metodologia e estimativa da assinatura de suporte
 ├── diagrama-modelo-de-negocios.md           # diagrama do modelo de negócios
 ├── plano-de-marketing.md                    # plano de marketing (seção 3 do plano de negócios)
 ├── plano-de-negocios.md                     # plano de negócios
