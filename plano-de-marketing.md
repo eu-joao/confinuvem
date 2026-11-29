@@ -61,6 +61,8 @@ Diferenciais frente aos concorrentes:
 
 Diretriz **conservadora e de mínimo custo inicial**: operação 100% remota (home office), apenas com os 4 sócios, sem aluguel e sem funcionários CLT na fase inicial. Os sócios são remunerados por pró-labore.
 
+A metodologia e a estimativa da assinatura de suporte pós-migração estão detalhadas em [Precificação do suporte pós-migração](precificacao-suporte-pos-migracao.md). Os valores são preliminares e não substituem a validação da equipe.
+
 ### 3.3.1 Capacidade produtiva a 70%
 
 Cada integrante dedica 6 horas diárias durante 20 dias úteis por mês (120 h mensais; 480 h no total).
