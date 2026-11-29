@@ -29,7 +29,8 @@ Direcione os PRs para `main`. Descreva objetivamente o que mudou e informe a iss
 
 ## Uso de agentes de IA
 
-- Um label de prioridade, inclusive `P1`, indica prioridade de triagem; não concede autorização para implementar uma issue sem solicitação ou supervisão.
+- Integrantes que delegarem tarefas a agentes de IA são responsáveis por acompanhar a execução, revisar as alterações e garantir que o resultado respeite o escopo da issue ou solicitação. A delegação não transfere ao agente a responsabilidade pela qualidade e adequação do trabalho.
+- Não abra um PR com alterações geradas por IA sem antes revisar o diff completo.
 - Antes de alterar arquivos, leia a issue completa, este guia, `AGENTS.md` e os documentos diretamente relacionados ao escopo.
 - Trate os requisitos descritos na issue como limite do trabalho. Não invente requisitos, amplie o escopo ou execute issues relacionadas por iniciativa própria.
 - Faça somente as alterações necessárias para atender aos critérios descritos. Preserve o conteúdo existente que não precise ser alterado.
