@@ -22,6 +22,7 @@ O repositório adota Trunk-Based Development: `main` é a única branch permanen
 ├── diagrama-modelo-de-negocios.md           # diagrama do modelo de negócios
 ├── plano-de-marketing.md                    # plano de marketing (seção 3 do plano de negócios)
 ├── plano-de-negocios.md                     # plano de negócios
+├── plano-operacional.md                     # estrutura, responsabilidades e fluxo operacional
 ├── protocolo-de-migracao-e-atividades-chave.md  # protocolo de migração e atividades-chave
 ├── rascunho-plano-de-negocios.md            # rascunho do plano de negócios
 ├── AGENTS.md                                # instruções para agentes de IA e regras de trabalho
