@@ -86,7 +86,6 @@ AMAZON WEB SERVICES. *AWS Secrets Manager — preços*. Disponível em: <https:/
 
 GITHUB. *Planos e preços*. Disponível em: <https://github.com/pricing>. Acesso em: 29 nov. 2026.
 
-
 AMAZON WEB SERVICES. *AWS Database Migration Service*: pricing. Disponível em: <https://aws.amazon.com/dms/pricing/>. Acesso em: 21 set. 2026.
 
 ASSOCIAÇÃO BRASILEIRA DAS EMPRESAS DE SOFTWARE (ABES). *Evolução e maturidade*: ABES revela novos dados do estudo Mercado Brasileiro de Software 2026. Disponível em: <https://abes.org.br/evolucao-e-maturidade-abes-revela-novos-dados-do-estudo-mercado-brasileiro-de-software-2026/>. Acesso em: 21 set. 2026.
