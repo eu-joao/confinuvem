@@ -103,4 +103,3 @@ STARTUPS.COM.BR. Menos dívida, mais estratégia: a revolução silenciosa das P
 
 SUPABASE. *Pricing*. Disponível em: <https://supabase.com/pricing>. Acesso em: 21 set. 2026.
 
-VEEAM SOFTWARE. *Veeam pricing*. Disponível em: <https://www.veeam.com>. Acesso em: 21 set. 2026.
