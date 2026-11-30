@@ -73,7 +73,7 @@ Integrantes x horas x dias no mês x 0,7 = 4 x 6 x 20 x 0,7 = 336 horas produtiv
 
 | Item | Descrição | Valor |
 | --- | --- | ---: |
-| Licenças de software | Google Cloud Migration Center (gratuito) + suíte básica colaborativa | R$ 150,00 |
+| Licenças de software | Suíte básica colaborativa e ferramentas administrativas | R$ 150,00 |
 | Aluguel | Operação 100% remota, sem sede física inicial | R$ 0,00 |
 | Contabilidade | Assessoria contábil digital econômica (Simples Nacional) | R$ 200,00 |
 | Internet/telefone | Rateio de conectividade e linha comercial VoIP/WhatsApp | R$ 200,00 |
@@ -101,9 +101,9 @@ Custo fixo total / capacidade produtiva = R$ 8.307,24 / 336 h = R$ 24,72 por hor
 
 ### 3.3.4 Custo variável
 
-Custos que crescem com o volume de projetos: infraestrutura de homologação e armazenamento temporário na nuvem durante a migração, e licenças de backup e segurança por cliente (Acronis, HashiCorp), cobradas por uso.
+Custos que crescem com o volume de projetos, principalmente infraestrutura temporária de homologação e armazenamento durante a migração, além de ferramentas específicas eventualmente necessárias em cada ambiente.
 
-Estimativa para um projeto de referência (pequena empresa, 40 horas de serviço): R$ 480,00 de infraestrutura e licenças (preços de fornecedores em dólar, convertidos de forma conservadora).
+Para manter a simulação financeira, adota-se provisoriamente R$ 480,00 por projeto de referência (pequena empresa, 40 horas de serviço). Esse valor é uma reserva estimada, não uma cotação atual de fornecedor nem um custo unitário já validado pela arquitetura AWS/Restic. A equipe deverá conferir o consumo real e evitar sobreposição com a infraestrutura mensal compartilhada antes de tratar o valor como definitivo.
 
 ```text
 Custo variável unitário = R$ 480,00 / 40 h = R$ 12,00 por hora

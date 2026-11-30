@@ -20,9 +20,7 @@ O plano de marketing (identidade visual, precificação, distribuição e promo�
 
 **Competência essencial:** Abordagem com ferramentas de segurança, suporte remoto pós-migração, capacitação de funcionários, processo simplificado e confiável na digitalização e modernização de sistemas internos da empresa.
 
-## Análise do ambiente geral (3 aspectos macro + fonte ABNT)
-
-Apresente aqui uma análise ambiental que aborde pelo menos **três** características macro ambientais (aspectos tecnológicos, político legais, culturais, etc) que influenciam direta ou indiretamente o negócio. **Atenção: Não esqueçam de inserir a fonte de pesquisa. Utilize o formato ABNT**
+## Análise do ambiente geral
 
 **Aspecto econômico:** o mercado brasileiro de computação em nuvem está em forte expansão, tendo movimentado R$ 85 bilhões em 2025 (alta de 35,5%), com a Brasscom projetando R$ 765,6 bilhões em aportes no setor entre 2026 e 2029 (BRASSCOM, 2026). O mercado brasileiro de TI como um todo atingiu US$ 67,8 bilhões em 2025, ante US$ 58,6 bilhões em 2024 (ASSOCIAÇÃO BRASILEIRA DAS EMPRESAS DE SOFTWARE, 2026). Esse cenário de expansão favorece a demanda por serviços de consultoria em migração para nuvem.
 
@@ -43,17 +41,19 @@ Pequenas empresas que possuem bancos de dados e documentos internos e precisam a
 
 ## Fornecedores (tabela)
 
-| Fornecedor | Insumo/Serviço fornecido | Preço praticado | Localização |
+| Fornecedor | Insumo/Serviço fornecido | Preço de referência | Localização |
 | --- | --- | --- | --- |
-| Acronis | Backup as a Service e proteção cibernética integrada (Cyber Protect) | A partir de US$ 85/ano por estação de trabalho | Virtual — acronis.com |
-| Google Cloud Migration Center | Plataforma de planejamento e execução de migração para nuvem (inventário, dependências, TCO) | Gratuita (cobra-se apenas a infraestrutura de destino usada) | Virtual — cloud.google.com/migration-center |
-| HashiCorp | Encriptação e gerenciamento de segredos (Vault) | A partir de US$ 450/mês (cluster dev) + US$ 72,92/cliente/mês | Virtual — hashicorp.com |
+| GitHub | Repositórios e automação de CI/CD (plano Free e GitHub Actions) | R$ 0,00 no cenário estimado, dentro das cotas gratuitas | Virtual — github.com |
+| Amazon Web Services (AWS) — Lightsail | VPS central para Prometheus e Grafana, configuração de 4 GB RAM | R$ 133,03/mês | Virtual — aws.amazon.com/lightsail |
+| Amazon Web Services (AWS) — S3 | Armazenamento de backups criptografados por cliente | US$ 0,0405/GB-mês na região São Paulo, conforme estimativa | Virtual — aws.amazon.com/s3 |
+| Amazon Web Services (AWS) — Secrets Manager | Gerenciamento de segredos e credenciais | US$ 0,40 por segredo/mês, mais chamadas de API | Virtual — aws.amazon.com/secrets-manager |
+| Ferramentas de código aberto | Prometheus, Grafana, OpenTelemetry, Restic, OpenTofu e Ansible Core | R$ 0,00 em licenças; infraestrutura e operação são cobradas à parte | Virtual — documentação oficial dos projetos |
 
 ## Análise SWOT
 
 **Forças:** Portfólio organizado em cinco serviços — avaliação, planejamento, execução da migração, capacitação e suporte pós-migração — que podem ser contratados por etapa ou de forma integrada; processo simplificado e abordagem com ferramentas de segurança.
 
-**Fraquezas:** Empresa nova, sem marca consolidada nem histórico de clientes no mercado; equipe enxuta, o que limita a capacidade de atender vários clientes simultaneamente nas fases iniciais; dependência de fornecedores terceirizados de tecnologia (Google, AWS, Veeam, Acronis, Thales, HashiCorp), com preços praticados majoritariamente em dólar e sujeitos a variação cambial; ausência de estrutura própria de suporte 24/7 no início da operação.
+**Fraquezas:** Empresa nova, sem marca consolidada nem histórico de clientes no mercado; equipe enxuta, o que limita a capacidade de atender vários clientes simultaneamente nas fases iniciais; dependência de fornecedores terceirizados de tecnologia, especialmente AWS, com parte dos serviços cotada em dólar e sujeita a variação cambial; ausência de estrutura própria de suporte 24/7 no início da operação.
 
 **Oportunidades:** Demanda por migração para nuvem, avaliação e planejamento de ambientes, capacitação de equipes e suporte pós-migração.
 
@@ -78,7 +78,13 @@ Baseado no Protocolo de Migração e correções:
 
 ## Referências bibliográficas
 
-ACRONIS. *Acronis Cyber Protect*: purchasing. Disponível em: <https://acronis.com/ru-ru/business/backup/purchasing>. Acesso em: 21 set. 2026.
+AMAZON WEB SERVICES. *AWS Lightsail — preços*. Disponível em: <https://aws.amazon.com/lightsail/pricing/>. Acesso em: 29 nov. 2026.
+
+AMAZON WEB SERVICES. *AWS S3 — preços*. Disponível em: <https://aws.amazon.com/s3/pricing/>. Acesso em: 29 nov. 2026.
+
+AMAZON WEB SERVICES. *AWS Secrets Manager — preços*. Disponível em: <https://aws.amazon.com/secrets-manager/pricing/>. Acesso em: 29 nov. 2026.
+
+GITHUB. *Planos e preços*. Disponível em: <https://github.com/pricing>. Acesso em: 29 nov. 2026.
 
 AMAZON WEB SERVICES. *AWS Database Migration Service*: pricing. Disponível em: <https://aws.amazon.com/dms/pricing/>. Acesso em: 21 set. 2026.
 
@@ -90,16 +96,8 @@ AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS (ANPD). Fiscalização e nova agenda 
 
 CAPITAL ABERTO. Alibaba Cloud marca para julho início das operações no Brasil. Disponível em: <https://capitalaberto.com.br/negocios/alibaba-cloud-marca-para-julho-inicio-de-operacao-no-brasil/>. Acesso em: 21 set. 2026.
 
-GOOGLE CLOUD. *Migration Center*: cloud migration planning and assessment. Disponível em: <https://cloud.google.com/migration-center>. Acesso em: 21 set. 2026.
-
-HASHICORP. *Vault*: pricing. Disponível em: <https://www.hashicorp.com>. Acesso em: 21 set. 2026.
-
 NEON. *Pricing*. Disponível em: <https://neon.tech/pricing>. Acesso em: 21 set. 2026.
 
 STARTUPS.COM.BR. Menos dívida, mais estratégia: a revolução silenciosa das PMEs e startups brasileiras. Disponível em: <https://startups.com.br/artigo/menos-divida-mais-estrategia-a-revolucao-silenciosa-das-pmes-e-startups-brasileiras/>. Acesso em: 21 set. 2026.
 
 SUPABASE. *Pricing*. Disponível em: <https://supabase.com/pricing>. Acesso em: 21 set. 2026.
-
-THALES GROUP. *CipherTrust*: enterprise data encryption solutions. Disponível em: <https://cpl.thalesgroup.com/encryption>. Acesso em: 21 set. 2026.
-
-VEEAM SOFTWARE. *Veeam pricing*. Disponível em: <https://www.veeam.com>. Acesso em: 21 set. 2026.
