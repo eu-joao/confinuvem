@@ -6,7 +6,7 @@ Slogan: "Confiança na nuvem".
 
 ## Sobre o repositório
 
-Este repositório não contém código. Ele reúne apenas documentação em Markdown: o plano de negócios, o plano de marketing e os materiais de apoio que os acompanham. O objetivo é manter tudo versionado, fácil de revisar e simples de editar em equipe.
+O repositório reúne a documentação do projeto em Markdown e diagramas operacionais em HTML autocontido. O objetivo é manter o material versionado, fácil de revisar e simples de editar em equipe.
 
 ## Estratégia de branches
 
@@ -16,22 +16,27 @@ O repositório adota Trunk-Based Development: `main` é a única branch permanen
 
 ```text
 .
-├── imagens/                                 # imagens usadas nos documentos (logo, diagramas)
-├── acompanhamento-pos-migracao.md          # escopo funcional do suporte pós-migração
-├── estimativa-financeira-inicial.md         # premissas e cenários iniciais de custos
-├── diagrama-modelo-de-negocios.md           # diagrama do modelo de negócios
-├── plano-de-marketing.md                    # plano de marketing (seção 3 do plano de negócios)
-├── plano-de-negocios.md                     # plano de negócios
-├── plano-operacional.md                     # estrutura, responsabilidades e fluxo operacional
-├── protocolo-de-migracao-e-atividades-chave.md  # protocolo de migração e atividades-chave
-├── rascunho-plano-de-negocios.md            # rascunho do plano de negócios
-├── AGENTS.md                                # instruções para agentes de IA e regras de trabalho
+├── .agents/                                  # instruções e skills para agentes
+├── .github/                                  # workflows e templates
+├── diagramas/
+│   ├── fluxograma-migracao.html              # fluxo de migração e capacitação
+│   └── organograma.html                      # estrutura funcional
+├── imagens/                                  # imagens usadas nos documentos
+├── acompanhamento-pos-migracao.md            # escopo funcional do suporte pós-migração
+├── estimativa-financeira-inicial.md          # premissas e cenários iniciais de custos
+├── diagrama-modelo-de-negocios.md             # diagrama do modelo de negócios
+├── plano-de-marketing.md                     # plano de marketing (seção 3 do plano de negócios)
+├── plano-de-negocios.md                      # plano de negócios
+├── plano-operacional.md                      # estrutura, responsabilidades e fluxo operacional
+├── protocolo-de-migracao-e-atividades-chave.md # protocolo de migração e atividades-chave
+├── rascunho-plano-de-negocios.md             # rascunho do plano de negócios
+├── AGENTS.md                                 # instruções para agentes de IA e regras de trabalho
 └── README.md
 ```
 
 ## Como usar
 
-Não há instalação, build ou execução. Os arquivos são lidos e editados diretamente em qualquer editor de texto, e o GitHub renderiza o Markdown na própria página do repositório.
+Os arquivos Markdown são lidos e editados diretamente em qualquer editor de texto. Os diagramas HTML são autocontidos: abra os arquivos de `diagramas/` em um navegador para visualizar, imprimir ou salvar em PDF. Não há dependências externas, instalação ou build.
 
 ## Equipe
 
