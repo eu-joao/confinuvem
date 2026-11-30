@@ -14,7 +14,7 @@ O plano de marketing (identidade visual, precificação, distribuição e promo�
 
 ## Missão, visão e competência essencial
 
-**Missão:** Oferecer serviços de avaliação, planejamento e execução da migração de bancos de dados e documentos internos para a nuvem, além de capacitação e suporte pós-migração, com foco em segurança, confiabilidade e redundância.
+**Missão:** Oferecer serviços de avaliação, planejamento e execução da migração de bancos de dados e documentos internos para a nuvem, além de capacitação e suporte pós-migração, com foco em segurança, confiabilidade e continuidade dos dados.
 
 **Visão:** Ser referência em serviços de migração segura e modernização de sistemas internos para nuvem, com uma oferta que permita contratações por etapa ou de forma integrada.
 
@@ -22,11 +22,11 @@ O plano de marketing (identidade visual, precificação, distribuição e promo�
 
 ## Análise do ambiente geral
 
-**Aspecto econômico:** o mercado brasileiro de computação em nuvem está em forte expansão, tendo movimentado R$ 85 bilhões em 2025 (alta de 35,5%), com a Brasscom projetando R$ 765,6 bilhões em aportes no setor entre 2026 e 2029 (BRASSCOM, 2026). O mercado brasileiro de TI como um todo atingiu US$ 67,8 bilhões em 2025, ante US$ 58,6 bilhões em 2024 (ASSOCIAÇÃO BRASILEIRA DAS EMPRESAS DE SOFTWARE, 2026). Esse cenário de expansão favorece a demanda por serviços de consultoria em migração para nuvem.
+**Aspecto econômico:** o mercado brasileiro de computação em nuvem está em forte expansão, tendo movimentado R$ 85 bilhões em 2025 (alta de 35,5%), com a Brasscom projetando R$ 765,6 bilhões em aportes no setor entre 2026 e 2029 (BRASSCOM, 2026). O mercado brasileiro de TI como um todo atingiu US$ 67,8 bilhões em 2025, ante US$ 58,6 bilhões em 2024 (ASSOCIAÇÃO BRASILEIRA DAS EMPRESAS DE SOFTWARE, 2026). Esse cenário de expansão favorece a demanda por serviços especializados de avaliação, planejamento e execução de migrações para a nuvem.
 
 **Aspecto político-legal:** a Lei Geral de Proteção de Dados (Lei nº 13.709/2018) entrou em fase de fiscalização mais rigorosa: em fevereiro de 2026 a Lei nº 15.352/2026 transformou a Autoridade Nacional de Proteção de Dados (ANPD) em agência reguladora com poder de polícia administrativa, e em junho de 2026 a autoridade abriu 19 novos processos sancionadores de uma só vez (AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS, 2026). Em contrapartida, a Resolução CD/ANPD nº 2/2022 concede tratamento diferenciado a agentes de pequeno porte, dispensando-os, por exemplo, da obrigatoriedade de indicar encarregado de dados (AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS, 2022). Esse ambiente regulatório reforça a necessidade de empresas — sobretudo pequenas — adequarem o tratamento e a guarda de dados pessoais ao migrarem para a nuvem.
 
-**Aspecto tecnológico/sociocultural:** parte significativa das micro, pequenas e médias empresas brasileiras ainda mantém processos pouco digitalizados: 39% delas (cerca de 7,5 milhões) realizam controles financeiros manuais, em planilhas dispersas ou em papel (CONTA SIMPLES; VISA, 2025 apud STARTUPS.COM.BR, 2025). Em contrapartida, pesquisa da Microsoft aponta que 93% das PMEs aceleraram sua digitalização desde a pandemia (MICROSOFT, 2025 apud STARTUPS.COM.BR, 2025). Esse contraste evidencia tanto a demanda represada por modernização quanto a urgência de segurança e redundância no tratamento de documentos ainda físicos.
+**Aspecto tecnológico/sociocultural:** parte significativa das micro, pequenas e médias empresas brasileiras ainda mantém processos pouco digitalizados: 39% delas (cerca de 7,5 milhões) realizam controles financeiros manuais, em planilhas dispersas ou em papel (CONTA SIMPLES; VISA, 2025 apud STARTUPS.COM.BR, 2025). Em contrapartida, pesquisa da Microsoft aponta que 93% das PMEs aceleraram sua digitalização desde a pandemia (MICROSOFT, 2025 apud STARTUPS.COM.BR, 2025). Esse contraste evidencia tanto a demanda represada por modernização quanto a necessidade de segurança e organização no tratamento de documentos ainda físicos.
 
 ## Clientes em potencial
 
@@ -57,17 +57,17 @@ Pequenas empresas que possuem bancos de dados e documentos internos e precisam a
 
 **Oportunidades:** Demanda por migração para nuvem, avaliação e planejamento de ambientes, capacitação de equipes e suporte pós-migração.
 
-**Ameaças:** Concorrência de plataformas já consolidadas que empacotam migração, segurança e suporte em soluções prontas, como NeonDB e Supabase, além do risco de grandes provedores de nuvem (Google, AWS) passarem a oferecer migração assistida diretamente ao cliente final, dispensando o intermediário; ambiente regulatório mais rigoroso da LGPD, com a ANPD atuando como agência reguladora e ampliando a fiscalização, o que eleva o custo de conformidade da consultoria; ameaças de cibersegurança (ransomware, vazamento de dados) que podem gerar responsabilização contratual da empresa perante os clientes; instabilidade cambial que encarece o custo dos fornecedores internacionais contratados.
+**Ameaças:** Concorrência de plataformas já consolidadas que empacotam migração, segurança e suporte em soluções prontas, como NeonDB e Supabase, além do risco de grandes provedores de nuvem (Google, AWS) passarem a oferecer migração assistida diretamente ao cliente final, dispensando o intermediário; ambiente regulatório mais rigoroso da LGPD, com a ANPD atuando como agência reguladora e ampliando a fiscalização, o que eleva os custos de conformidade da empresa; ameaças de cibersegurança (ransomware, vazamento de dados) que podem gerar responsabilização contratual da empresa perante os clientes; instabilidade cambial que encarece o custo dos fornecedores internacionais contratados.
 
 ## Plano de ação 5W2H
 
 Baseado no Protocolo de Migração e correções:
 
 - **What (O quê):** Oferta de cinco serviços: avaliação do ambiente, planejamento da migração, execução da migração, capacitação da equipe e suporte pós-migração. Os serviços podem ser contratados individualmente ou em conjunto, conforme as necessidades do cliente.
-- **Why (Por quê):** Permitir que pequenas empresas contratem as etapas de que precisam, mantendo segurança, confiabilidade e redundância durante a migração e no uso do ambiente em nuvem.
-- **Where (Onde):** Servidores online com mecanismos de segurança e redundância.
+- **Why (Por quê):** Permitir que pequenas empresas contratem as etapas de que precisam, mantendo a segurança e a confiabilidade durante a migração e no uso do ambiente em nuvem.
+- **Where (Onde):** Ambientes em nuvem com controles de segurança, monitoramento e mecanismos de backup e recuperação.
 - **When (Quando):** Conforme cronograma elaborado no planejamento.
-- **Who (Quem):** Equipe de consultoria, fornecedores Google e AWS, funcionários internos (capacitação).
+- **Who (Quem):** Equipe responsável pelos serviços, fornecedores de tecnologia e funcionários do cliente (capacitação).
 - **How (Como):**
     1. **Avaliação do ambiente:** levantamento dos bancos de dados, documentos, infraestrutura e necessidades do cliente.
     2. **Planejamento da migração:** definição da estratégia, dos recursos necessários e do cronograma.
