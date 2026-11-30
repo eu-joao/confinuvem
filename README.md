@@ -38,7 +38,6 @@ Não há instalação, build ou execução. Os arquivos são lidos e editados di
 Integrantes em ordem alfabética:
 
 - João Augusto Silva de Araújo
-- Miguel Rodrigo da Silva Normando
 - Pedro Henrique de Sousa Dantas Gomes
 - Wesley Trajano Cardoso do Carmo
 
