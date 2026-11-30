@@ -1,6 +1,6 @@
 # Plano de Marketing — ConfiNuvem
 
-**Equipe:** João Augusto Silva de Araújo, Miguel Rodrigo da Silva Normando, Pedro Henrique de Sousa Dantas Gomes e Wesley Trajano Cardoso do Carmo.
+**Equipe:** João Augusto Silva de Araújo, Pedro Henrique de Sousa Dantas Gomes e Wesley Trajano Cardoso do Carmo.
 
 Outubro/2026 · Seção 3 do Plano de Negócios
 
