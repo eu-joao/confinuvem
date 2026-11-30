@@ -135,6 +135,14 @@ Taxa de markup = 100 / (100 - 30) = 100 / 70 = 1,4286
 CUT x taxa de markup = R$ 36,72 x 1,4286 = R$ 52,46 por hora
 ```
 
+### 3.3.8 Preço do suporte pós-migração
+
+Propõe-se uma mensalidade única de **R$ 120,00 por cliente**, incluindo acesso à plataforma, acompanhamento automatizado dos indicadores e análise humana de ocorrências críticas. O serviço não inclui novas migrações ou consultorias pontuais.
+
+A estimativa considera quatro clientes, custo tecnológico rateado de R$ 56,31 por cliente/mês (R$ 225,24 ÷ 4) e uma hora mensal de trabalho humano (R$ 24,72). Aplicando o markup de 1,4286, o preço calculado é de aproximadamente R$ 115,76, arredondado para R$ 120,00.
+
+O valor é uma referência inicial para o projeto e deve ser revisto se o número de clientes, os custos de infraestrutura ou o esforço de atendimento mudarem. As premissas tecnológicas estão em [estimativa-financeira-inicial.md](estimativa-financeira-inicial.md), e o escopo do serviço em [acompanhamento-pos-migracao.md](acompanhamento-pos-migracao.md).
+
 ## 3.4 Estratégia de distribuição
 
 Distribuição **direta**. A ConfiNuvem presta o serviço sem intermediários, de forma remota: contato por site, redes sociais (LinkedIn e Instagram) e WhatsApp Business; diagnóstico e reuniões por videochamada; contrato assinado digitalmente. A distribuição indireta não será adotada na fase inicial, pois a margem prevista no markup não comporta comissão de revendedores.
