@@ -81,8 +81,51 @@
       font-weight: 750;
     }
     .decision span { max-width: 145px; }
-    .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; margin: 6px 0 10px; }
-    .branch { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+    .branches {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      width: 100%;
+      margin: 6px 0 10px;
+      padding-top: 26px;
+    }
+    .branches::before {
+      position: absolute;
+      top: 0;
+      right: 25%;
+      left: 25%;
+      height: 2px;
+      background: var(--line);
+      content: "";
+    }
+    .branches::after {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      width: 2px;
+      height: 28px;
+      background: var(--line);
+      content: "";
+    }
+    .branch {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      padding-top: 8px;
+    }
+    .branch::before {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      width: 2px;
+      height: 26px;
+      background: var(--line);
+      content: "";
+    }
     .branch-label { color: var(--muted); font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     .branch .node { width: 100%; }
     .branch .node.yes { border-color: var(--green-line); background: var(--green); }
@@ -100,6 +143,16 @@
     .subprocess h2 { margin: 0; font-size: 1.15rem; }
     .subprocess header p { margin-top: 4px; font-size: .9rem; }
     .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .step:not(:last-child)::after {
+      position: absolute;
+      top: 46%;
+      right: -13px;
+      z-index: 1;
+      color: var(--blue);
+      content: "→";
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
     .step {
       position: relative;
       min-height: 142px;
@@ -131,6 +184,8 @@
       padding-top: 18px;
       border-top: 1px solid #d2deea;
     }
+    .assessment-branch { display: flex; flex-direction: column; gap: 8px; }
+    .assessment-branch .branch-label { text-align: center; }
     .assessment .node { width: 100%; }
     .feedback {
       padding: 10px 14px;
@@ -157,6 +212,13 @@
       .branches { gap: 10px; }
       .steps { grid-template-columns: 1fr; }
       .step { min-height: 0; }
+      .step:not(:last-child)::after {
+        position: static;
+        display: block;
+        margin: 10px auto -2px;
+        text-align: center;
+        content: "↓";
+      }
       .assessment { grid-template-columns: 1fr; }
       .assessment .decision { justify-self: center; }
     }
@@ -187,7 +249,7 @@
           <div class="branch">
             <div class="branch-label">Não</div>
             <div class="node no"><strong>Revisar o planejamento</strong><small>Ajustar conforme o retorno do cliente e submeter novamente</small></div>
-            <div class="feedback">Retorna à elaboração do plano</div>
+            <div class="feedback">↶ Retorna à elaboração do plano</div>
           </div>
           <div class="branch">
             <div class="branch-label">Sim</div>
@@ -239,9 +301,15 @@
                 </article>
               </div>
               <div class="assessment">
-                <div class="feedback"><strong>Não demonstrou autonomia</strong><br>Reforço direcionado e nova prática; depois, repetir a avaliação.</div>
+                <div class="assessment-branch">
+                  <div class="branch-label">Não</div>
+                  <div class="feedback"><strong>Não demonstrou autonomia</strong><br>Reforço direcionado e nova prática; depois, repetir a avaliação.</div>
+                </div>
                 <div class="decision"><span>Conseguiu executar as tarefas?</span></div>
-                <div class="success"><strong>Sim</strong><br>Registrar o resultado, as tarefas validadas e as orientações entregues.</div>
+                <div class="assessment-branch">
+                  <div class="branch-label">Sim</div>
+                  <div class="success"><strong>Aprendizado validado</strong><br>Registrar o resultado, as tarefas validadas e as orientações entregues.</div>
+                </div>
               </div>
               <p class="footnote">A validação deve usar tarefas compatíveis com o ambiente e o escopo contratados. O registro permite identificar participantes, atividades avaliadas, resultados e necessidade de reforço.</p>
             </section>
