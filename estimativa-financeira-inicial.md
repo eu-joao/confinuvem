@@ -93,7 +93,7 @@ A projeção adapta a orientação do modelo do professor à atividade da ConfiN
 - **Projetos novos:** a diferença entre o total de clientes de cada mês e o total do mês anterior.
 - **Projeto de migração:** referência de 40 horas a R$ 52,46 por hora, totalizando R$ 2.098,40 por projeto.
 - **Custo variável:** R$ 480,00 por projeto, conforme a estimativa do plano de marketing.
-- **Suporte pós-migração:** R$ 120,00 por cliente ativo ao mês. A projeção considera que todos os clientes contratam esse serviço a partir do mês da migração e permanecem na base nos meses seguintes. O valor é uma proposta preliminar registrada no PR #34, ainda sujeita à revisão e aprovação.
+- **Suporte pós-migração:** R$ 120,00 por cliente ativo ao mês, conforme o valor de referência incorporado ao plano de marketing. A projeção considera que todos os clientes contratam esse serviço a partir do mês da migração e permanecem na base nos meses seguintes. A adesão integral é uma hipótese do cenário, não uma garantia de contratação.
 - **Custos fixos:** R$ 8.307,24 por mês, conforme o plano de marketing. Incluem pró-labore dos quatro sócios e INSS sobre o pró-labore.
 - **Infraestrutura:** R$ 225,24 por mês, conforme a estimativa desta documentação.
 - **Tributos:** estimativa simplificada de 6% sobre a receita total. É uma hipótese de planejamento baseada no percentual usado no markup do plano de marketing, não um cálculo tributário oficial.
