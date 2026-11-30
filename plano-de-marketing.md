@@ -99,14 +99,26 @@ Integrantes x horas x dias no mês x 0,7 = 4 x 6 x 20 x 0,7 = 336 horas produtiv
 Custo fixo total / capacidade produtiva = R$ 8.307,24 / 336 h = R$ 24,72 por hora
 ```
 
-### 3.3.4 Custo variável
+### 3.3.4 Custos variáveis
 
-Custos que crescem com o volume de projetos, principalmente infraestrutura temporária de homologação e armazenamento durante a migração, além de ferramentas específicas eventualmente necessárias em cada ambiente.
+Custos variáveis aumentam conforme o volume de projetos, a quantidade de clientes atendidos ou o consumo efetivo de recursos. A classificação considera o comportamento de cada despesa:
 
-Para manter a simulação financeira, adota-se provisoriamente R$ 480,00 por projeto de referência (pequena empresa, 40 horas de serviço). Esse valor é uma reserva estimada, não uma cotação atual de fornecedor nem um custo unitário já validado pela arquitetura AWS/Restic. A equipe deverá conferir o consumo real e evitar sobreposição com a infraestrutura mensal compartilhada antes de tratar o valor como definitivo.
+| Componente | Classificação | Motivo |
+|---|---|---|
+| Infraestrutura temporária de homologação e ferramentas específicas de migração | Variável por projeto | É contratada ou consumida conforme a necessidade e a duração de cada migração. |
+| Armazenamento no AWS S3 | Variável por cliente e volume | O valor depende do volume de dados armazenados e da retenção de cada ambiente. |
+| AWS Secrets Manager | Variável por quantidade de segredos | A cobrança acompanha a quantidade de segredos mantidos para os ambientes e serviços. |
+| VPS central AWS Lightsail | Fixo compartilhado | A mensalidade estimada permanece enquanto a capacidade contratada atender à operação, independentemente de pequenas variações no número de clientes. |
+| Reserva operacional proporcional à receita | Variável | A provisão acompanha o valor das vendas e foi incorporada ao grupo de custos variáveis para manter a composição da projeção. Não representa uma apuração tributária. |
+
+Para manter a simulação, adota-se provisoriamente **R$ 480,00 por projeto de referência** (pequena empresa, 40 horas de serviço). Esse valor cobre uma reserva para custos específicos de cada migração; não é uma cotação de fornecedor nem um custo unitário validado pela arquitetura AWS/Restic. A equipe deverá conferir o consumo real e evitar sobreposição com a infraestrutura compartilhada.
+
+Na infraestrutura do suporte pós-migração, a estimativa para quatro clientes separa a VPS fixa (R$ 133,03/mês) dos componentes variáveis: AWS S3 (R$ 70,04) e AWS Secrets Manager (R$ 22,17). Os componentes variáveis somam R$ 92,21 no cenário de quatro clientes, equivalentes a uma média de planejamento de R$ 23,05 por cliente ativo/mês. Essa média deve ser ajustada conforme o armazenamento e a quantidade real de segredos de cada ambiente.
+
+A projeção também incorpora ao custo variável uma reserva proporcional à receita, mantendo o valor que anteriormente aparecia em linha separada. Essa reclassificação preserva a simulação, mas não define a natureza nem o valor de tributos efetivamente devidos.
 
 ```text
-Custo variável unitário = R$ 480,00 / 40 h = R$ 12,00 por hora
+Custo variável por projeto = R$ 480,00 / 40 h = R$ 12,00 por hora
 ```
 
 ### 3.3.5 Custo unitário total (CUT)
@@ -119,11 +131,13 @@ CUT = custo fixo unitário + custo variável unitário = R$ 24,72 + R$ 12,00 = R
 
 | Componente | % |
 | --- | ---: |
-| Impostos | 6 |
+| Reserva operacional incorporada aos custos variáveis | 6 |
 | Cartão | 4 |
 | Lucro (12–30%) | 15 |
 | Investimentos (5–10%) | 5 |
 | **Total** | **30** |
+
+A reserva operacional é considerada na formação do preço e na projeção como componente variável proporcional à receita. Ela não é apresentada como alíquota tributária nem substitui a apuração contábil dos tributos aplicáveis à empresa.
 
 ```text
 Taxa de markup = 100 / (100 - 30) = 100 / 70 = 1,4286
@@ -139,9 +153,18 @@ CUT x taxa de markup = R$ 36,72 x 1,4286 = R$ 52,46 por hora
 
 Propõe-se uma mensalidade única de **R$ 120,00 por cliente**, incluindo acesso à plataforma, acompanhamento automatizado dos indicadores e análise humana de ocorrências críticas. O serviço não inclui novas migrações ou consultorias pontuais.
 
-A estimativa considera quatro clientes, custo tecnológico rateado de R$ 56,31 por cliente/mês (R$ 225,24 ÷ 4) e uma hora mensal de trabalho humano (R$ 24,72). Aplicando o markup de 1,4286, o preço calculado é de aproximadamente R$ 115,76, arredondado para R$ 120,00.
+A composição de referência considera quatro clientes e separa os custos da seguinte forma:
 
-O valor é uma referência inicial para o projeto e deve ser revisto se o número de clientes, os custos de infraestrutura ou o esforço de atendimento mudarem. As premissas tecnológicas estão em [estimativa-financeira-inicial.md](estimativa-financeira-inicial.md), e o escopo do serviço em [acompanhamento-pos-migracao.md](acompanhamento-pos-migracao.md).
+| Componente alocado por cliente | Valor mensal | Tratamento |
+|---|---:|---|
+| Parcela da VPS compartilhada (R$ 133,03 ÷ 4) | R$ 33,26 | Rateio de custo fixo |
+| Armazenamento e segredos (R$ 92,21 ÷ 4) | R$ 23,05 | Custo variável conforme consumo |
+| Uma hora de trabalho humano | R$ 24,72 | Alocação de esforço da equipe |
+| **Custo de referência alocado** | **R$ 81,03** | |
+
+Aplicando o markup de 1,4286, o preço calculado é de aproximadamente R$ 115,76, arredondado para **R$ 120,00**. A hora de trabalho representa uma alocação do pró-labore já incluído nos custos fixos; ela é usada para avaliar o esforço necessário por cliente e não deve ser somada novamente como saída de caixa na projeção.
+
+Assim, a mensalidade cobre tanto o consumo variável associado ao cliente quanto uma parcela da infraestrutura compartilhada e do trabalho de acompanhamento. O valor é uma referência inicial e deve ser revisto conforme o número de clientes, o armazenamento, a quantidade de segredos e o esforço real de atendimento. As premissas tecnológicas estão em [estimativa-financeira-inicial.md](estimativa-financeira-inicial.md), e o escopo do serviço em [acompanhamento-pos-migracao.md](acompanhamento-pos-migracao.md).
 
 ## 3.4 Estratégia de distribuição
 
