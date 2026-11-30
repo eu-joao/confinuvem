@@ -10,11 +10,9 @@
       color-scheme: light;
       --ink: #172b4d;
       --muted: #52647a;
-      --line: #91a4ba;
+      --line: #5f7590;
       --blue: #174a78;
-      --blue-soft: #eaf2f9;
-      --green: #eaf5ef;
-      --green-line: #7eaa91;
+      --green: #225f49;
       --amber: #fff6e5;
       --amber-line: #d3ad62;
       --surface: #fff;
@@ -28,204 +26,56 @@
       color: var(--ink);
       font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
-    main { max-width: 1120px; margin: 0 auto; }
+    main { max-width: 960px; margin: 0 auto; }
     header { max-width: 850px; margin: 0 auto 26px; text-align: center; }
     .eyebrow { color: var(--blue); font-size: .76rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
     h1 { margin: 8px 0; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; }
     header p { margin: 0; color: var(--muted); }
     .canvas {
-      padding: 26px;
+      overflow-x: auto;
+      padding: 20px;
       border: 1px solid #d9e2ec;
       border-radius: 18px;
       background: var(--surface);
       box-shadow: 0 12px 32px rgba(23, 43, 77, .08);
     }
-    .flow { display: flex; flex-direction: column; align-items: center; }
-    .node {
-      width: min(100%, 540px);
-      padding: 13px 18px;
-      border: 2px solid #8ba3bc;
-      border-radius: 9px;
-      background: #fff;
-      text-align: center;
-    }
-    .node strong { display: block; font-size: 1rem; }
-    .node small { display: block; margin-top: 3px; color: var(--muted); }
-    .start, .end { width: min(100%, 300px); border-color: var(--blue); border-radius: 999px; background: var(--blue); color: #fff; }
-    .start small, .end small { color: #dceaf7; }
-    .end { background: #225f49; border-color: #225f49; }
-    .connector { position: relative; width: 2px; height: 30px; background: var(--line); }
-    .connector::after {
-      position: absolute;
-      right: -4px;
-      bottom: -1px;
-      width: 8px;
-      height: 8px;
-      border-right: 2px solid var(--line);
-      border-bottom: 2px solid var(--line);
-      content: "";
-      transform: rotate(45deg);
-    }
-    .decision {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 220px;
-      min-height: 100px;
-      margin: 8px 0;
-      padding: 12px 24px;
-      background: var(--amber);
-      border: 2px solid var(--amber-line);
-      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-      text-align: center;
-      font-weight: 750;
-    }
-    .decision span { max-width: 145px; }
-    .branches {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      width: 100%;
-      margin: 6px 0 10px;
-      padding-top: 26px;
-    }
-    .branches::before {
-      position: absolute;
-      top: 0;
-      right: 25%;
-      left: 25%;
-      height: 2px;
-      background: var(--line);
-      content: "";
-    }
-    .branches::after {
-      position: absolute;
-      top: -28px;
-      left: 50%;
-      width: 2px;
-      height: 28px;
-      background: var(--line);
-      content: "";
-    }
-    .branch {
-      position: relative;
+    svg { display: block; width: 100%; min-width: 680px; height: auto; margin: 0 auto; }
+    svg text { font-family: inherit; }
+    .name, .detail { text-anchor: middle; }
+    .flow { fill: none; stroke: var(--line); stroke-width: 2; marker-end: url(#arrow); }
+    .term { fill: var(--blue); stroke: var(--blue); stroke-width: 2; }
+    .term.end { fill: var(--green); stroke: var(--green); }
+    .proc { fill: #fff; stroke: #8ba3bc; stroke-width: 2; }
+    .proc.alt { fill: var(--amber); stroke: var(--amber-line); }
+    .dec { fill: var(--amber); stroke: var(--amber-line); stroke-width: 2; }
+    .name { fill: var(--ink); font-size: 15px; font-weight: 700; }
+    .detail { fill: var(--muted); font-size: 12.5px; }
+    .name.light { fill: #fff; }
+    .detail.light { fill: #dceaf7; }
+    .label { fill: var(--ink); font-size: 13px; font-weight: 800; }
+    .subframe { fill: #f6f9fc; stroke: #9cb7d0; stroke-width: 1.5; stroke-dasharray: 7 5; }
+    .subtitle { fill: var(--blue); font-size: 13px; font-weight: 750; text-anchor: start; }
+    .legend {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      padding-top: 8px;
-    }
-    .branch::before {
-      position: absolute;
-      top: -26px;
-      left: 50%;
-      width: 2px;
-      height: 26px;
-      background: var(--line);
-      content: "";
-    }
-    .branch-label { color: var(--muted); font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .branch .node { width: 100%; }
-    .branch .node.yes { border-color: var(--green-line); background: var(--green); }
-    .branch .node.no { border-color: var(--amber-line); background: var(--amber); }
-    .merge-note { margin: 8px 0 18px; color: var(--muted); font-size: .84rem; text-align: center; }
-    .subprocess {
-      width: 100%;
-      margin: 12px 0 18px;
-      padding: 20px;
-      border: 2px solid #9cb7d0;
-      border-radius: 14px;
-      background: #f6f9fc;
-    }
-    .subprocess header { margin: 0 0 18px; text-align: left; }
-    .subprocess h2 { margin: 0; font-size: 1.15rem; }
-    .subprocess header p { margin-top: 4px; font-size: .9rem; }
-    .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-    .step:not(:last-child)::after {
-      position: absolute;
-      top: 46%;
-      right: -13px;
-      z-index: 1;
-      color: var(--blue);
-      content: "→";
-      font-size: 1.2rem;
-      font-weight: 800;
-    }
-    .step {
-      position: relative;
-      min-height: 142px;
-      padding: 14px 12px;
-      border: 1.5px solid #9cb7d0;
-      border-radius: 9px;
-      background: #fff;
-    }
-    .step .number {
-      display: grid;
-      place-items: center;
-      width: 28px;
-      height: 28px;
-      margin-bottom: 10px;
-      border-radius: 50%;
-      background: var(--blue);
-      color: #fff;
-      font-size: .8rem;
-      font-weight: 800;
-    }
-    .step strong { display: block; font-size: .9rem; }
-    .step p { margin: 5px 0 0; color: var(--muted); font-size: .8rem; }
-    .assessment {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 16px;
-      margin-top: 18px;
-      padding-top: 18px;
-      border-top: 1px solid #d2deea;
-    }
-    .assessment-branch { display: flex; flex-direction: column; gap: 8px; }
-    .assessment-branch .branch-label { text-align: center; }
-    .assessment .node { width: 100%; }
-    .feedback {
-      padding: 10px 14px;
-      border: 1.5px dashed var(--amber-line);
-      border-radius: 9px;
-      background: var(--amber);
-      color: var(--ink);
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      justify-content: center;
+      margin: 18px 0 0;
+      padding: 0;
+      color: var(--muted);
       font-size: .86rem;
-      text-align: center;
+      list-style: none;
     }
-    .success {
-      padding: 10px 14px;
-      border: 1.5px solid var(--green-line);
-      border-radius: 9px;
-      background: var(--green);
-      font-size: .86rem;
-      text-align: center;
-    }
-    .decision-label { color: var(--muted); font-size: .8rem; font-weight: 750; text-align: center; }
+    .legend li { display: flex; align-items: center; gap: 8px; }
+    .legend svg { width: 34px; min-width: 0; height: 20px; margin: 0; }
     .footnote { margin: 18px 4px 0; color: var(--muted); font-size: .9rem; }
-    @media (max-width: 760px) {
+    @media (max-width: 640px) {
       body { padding: 22px 10px; }
-      .canvas { padding: 14px; }
-      .branches { gap: 10px; }
-      .steps { grid-template-columns: 1fr; }
-      .step { min-height: 0; }
-      .step:not(:last-child)::after {
-        position: static;
-        display: block;
-        margin: 10px auto -2px;
-        text-align: center;
-        content: "↓";
-      }
-      .assessment { grid-template-columns: 1fr; }
-      .assessment .decision { justify-self: center; }
+      .canvas { padding: 10px; }
     }
     @media print {
       body { padding: 0; background: #fff; }
-      .canvas { border: 0; box-shadow: none; padding: 0; }
-      .subprocess { break-inside: avoid; }
+      .canvas { overflow: visible; border: 0; box-shadow: none; padding: 0; }
     }
   </style>
 </head>
@@ -237,101 +87,88 @@
       <p>Sequência de referência para a contratação integrada, com decisões condicionais e validação prática do aprendizado.</p>
     </header>
     <section class="canvas" aria-label="Fluxograma do processo integrado">
-      <div class="flow">
-        <div class="node start"><strong>Início</strong><small>Contratação e definição do escopo</small></div>
-        <div class="connector"></div>
-        <div class="node"><strong>Avaliar o ambiente</strong><small>Levantar dados, documentos, requisitos e necessidades do cliente</small></div>
-        <div class="connector"></div>
-        <div class="node"><strong>Elaborar o plano de migração</strong><small>Definir estratégia, recursos, cronograma e verificações</small></div>
-        <div class="connector"></div>
-        <div class="decision"><span>Cliente aprovou o planejamento?</span></div>
-        <div class="branches">
-          <div class="branch">
-            <div class="branch-label">Não</div>
-            <div class="node no"><strong>Revisar o planejamento</strong><small>Ajustar conforme o retorno do cliente e submeter novamente</small></div>
-            <div class="feedback">↶ Retorna à elaboração do plano</div>
-          </div>
-          <div class="branch">
-            <div class="branch-label">Sim</div>
-            <div class="node yes"><strong>Executar a migração</strong><small>Transferir os dados e documentos previstos no escopo aprovado</small></div>
-            <div class="connector"></div>
-            <div class="node"><strong>Verificar os resultados</strong><small>Conferir integridade, acesso e funcionamento conforme o escopo</small></div>
-          </div>
-        </div>
-        <div class="merge-note">Após a verificação, o fluxo segue conforme os serviços adicionais contratados.</div>
-        <div class="connector"></div>
-        <div class="decision"><span>Capacitação foi contratada?</span></div>
-        <div class="branches">
-          <div class="branch">
-            <div class="branch-label">Não</div>
-            <div class="node no"><strong>Seguir para a decisão sobre suporte</strong><small>A capacitação não é presumida quando não faz parte do contrato</small></div>
-          </div>
-          <div class="branch">
-            <div class="branch-label">Sim</div>
-            <section class="subprocess" aria-labelledby="training-title">
-              <header>
-                <h2 id="training-title">Subprocesso: capacitação e validação do aprendizado</h2>
-                <p>O treinamento só é considerado concluído quando os participantes demonstram que conseguem executar as tarefas previstas.</p>
-              </header>
-              <div class="steps">
-                <article class="step">
-                  <span class="number">1</span>
-                  <strong>Diagnosticar</strong>
-                  <p>Identificar conhecimentos prévios, perfis e dificuldades dos colaboradores.</p>
-                </article>
-                <article class="step">
-                  <span class="number">2</span>
-                  <strong>Planejar</strong>
-                  <p>Definir objetivos, conteúdos, tarefas práticas e critérios de avaliação.</p>
-                </article>
-                <article class="step">
-                  <span class="number">3</span>
-                  <strong>Demonstrar</strong>
-                  <p>Apresentar as ferramentas, os procedimentos e as boas práticas de segurança.</p>
-                </article>
-                <article class="step">
-                  <span class="number">4</span>
-                  <strong>Praticar</strong>
-                  <p>Solicitar que os colaboradores executem tarefas em ambiente acompanhado.</p>
-                </article>
-                <article class="step">
-                  <span class="number">5</span>
-                  <strong>Avaliar</strong>
-                  <p>Verificar se conseguem realizar as tarefas corretamente e sem ajuda contínua.</p>
-                </article>
-              </div>
-              <div class="assessment">
-                <div class="assessment-branch">
-                  <div class="branch-label">Não</div>
-                  <div class="feedback"><strong>Não demonstrou autonomia</strong><br>Reforço direcionado e nova prática; depois, repetir a avaliação.</div>
-                </div>
-                <div class="decision"><span>Conseguiu executar as tarefas?</span></div>
-                <div class="assessment-branch">
-                  <div class="branch-label">Sim</div>
-                  <div class="success"><strong>Aprendizado validado</strong><br>Registrar o resultado, as tarefas validadas e as orientações entregues.</div>
-                </div>
-              </div>
-              <p class="footnote">A validação deve usar tarefas compatíveis com o ambiente e o escopo contratados. O registro permite identificar participantes, atividades avaliadas, resultados e necessidade de reforço.</p>
-            </section>
-          </div>
-        </div>
-        <div class="merge-note">Após a capacitação, ou diretamente quando ela não foi contratada, o processo converge para a etapa de suporte.</div>
-        <div class="connector"></div>
-        <div class="decision"><span>Suporte pós-migração foi contratado?</span></div>
-        <div class="branches">
-          <div class="branch">
-            <div class="branch-label">Não</div>
-            <div class="node no"><strong>Encerrar o serviço</strong><small>Registrar as entregas e concluir o atendimento contratado</small></div>
-          </div>
-          <div class="branch">
-            <div class="branch-label">Sim</div>
-            <div class="node yes"><strong>Iniciar suporte pós-migração</strong><small>Acompanhamento automatizado e análise humana conforme o escopo</small></div>
-            <div class="connector"></div>
-            <div class="node end"><strong>Encerrar a implantação</strong><small>O suporte segue conforme a contratação recorrente</small></div>
-          </div>
-        </div>
-      </div>
+      <svg viewBox="0 0 920 2050" role="img" aria-labelledby="flow-title flow-desc">
+      <title id="flow-title">Fluxograma de migração e capacitação da ConfiNuvem</title>
+      <desc id="flow-desc">Início, avaliação do ambiente e elaboração do plano. Se o cliente não aprovar, o plano é revisado e elaborado novamente. Aprovado, executa-se a migração e verificam-se os resultados. Se a capacitação foi contratada, seguem diagnóstico, planejamento, demonstração, prática e avaliação; sem autonomia, há reforço direcionado e nova prática; com autonomia, o aprendizado é registrado. Por fim, se o suporte pós-migração foi contratado, ele é iniciado antes do encerramento do serviço.</desc>
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5f7590"/></marker></defs>
+      <rect class="subframe" x="190" y="862" width="710" height="798" rx="14"/><text class="subtitle" x="208" y="886">Subprocesso:</text><text class="subtitle" x="208" y="904">capacitação e validação</text>
+      <rect class="term" x="315.0" y="24" width="290" height="56" rx="28.0"/>
+      <text class="name light" x="460" y="48.0">Início</text><text class="detail light" x="460" y="67.0">Contratação e definição do escopo</text>
+      <path class="flow" d="M460 80 L460 120"/>
+      <rect class="proc" x="295.0" y="120" width="330" height="60" rx="6"/>
+      <text class="name" x="460" y="146.0">Avaliar o ambiente</text><text class="detail" x="460" y="165.0">Dados, documentos, requisitos e necessidades</text>
+      <path class="flow" d="M460 180 L460 220"/>
+      <rect class="proc" x="295.0" y="220" width="330" height="60" rx="6"/>
+      <text class="name" x="460" y="246.0">Elaborar o plano de migração</text><text class="detail" x="460" y="265.0">Estratégia, recursos, cronograma e verificações</text>
+      <path class="flow" d="M460 280 L460 320"/>
+      <polygon class="dec" points="460,320 595.0,382.0 460,444 325.0,382.0"/>
+      <text class="name" x="460" y="378.0">Cliente aprovou</text><text class="name" x="460" y="397.0">o planejamento?</text>
+      <path class="flow" d="M460 444 L460 492"/>
+      <text class="label" x="470" y="471.0" text-anchor="start">Sim</text>
+      <rect class="proc" x="295.0" y="492" width="330" height="60" rx="6"/>
+      <text class="name" x="460" y="518.0">Executar a migração</text><text class="detail" x="460" y="537.0">Transferência do escopo aprovado</text>
+      <path class="flow" d="M460 552 L460 592"/>
+      <rect class="proc" x="295.0" y="592" width="330" height="60" rx="6"/>
+      <text class="name" x="460" y="618.0">Verificar os resultados</text><text class="detail" x="460" y="637.0">Integridade, acesso e funcionamento</text>
+      <path class="flow" d="M460 652 L460 692"/>
+      <polygon class="dec" points="460,692 595.0,754.0 460,816 325.0,754.0"/>
+      <text class="name" x="460" y="750.0">Capacitação</text><text class="name" x="460" y="769.0">foi contratada?</text>
+      <path class="flow" d="M460 816 L460 912"/>
+      <text class="label" x="470" y="843.0" text-anchor="start">Sim</text>
+      <rect class="proc" x="295.0" y="912" width="330" height="60" rx="6"/>
+      <text class="name" x="460" y="938.0">Diagnosticar</text><text class="detail" x="460" y="957.0">Conhecimentos prévios, perfis e dificuldades</text>
+      <path class="flow" d="M460 972 L460 1012"/>
+      <rect class="proc" x="295.0" y="1012" width="330" height="60" rx="6"/>
+      <text class="name" x="460" y="1038.0">Planejar a capacitação</text><text class="detail" x="460" y="1057.0">Objetivos, conteúdos, tarefas e critérios</text>
+      <path class="flow" d="M460 1072 L460 1112"/>
+      <rect class="proc" x="295.0" y="1112" width="330" height="60" rx="6"/>
+      <text class="name" x="460" y="1138.0">Demonstrar</text><text class="detail" x="460" y="1157.0">Ferramentas, procedimentos e segurança</text>
+      <path class="flow" d="M460 1172 L460 1212"/>
+      <rect class="proc" x="295.0" y="1212" width="330" height="60" rx="6"/>
+      <text class="name" x="460" y="1238.0">Praticar</text><text class="detail" x="460" y="1257.0">Tarefas em ambiente acompanhado</text>
+      <path class="flow" d="M460 1272 L460 1312"/>
+      <rect class="proc" x="295.0" y="1312" width="330" height="60" rx="6"/>
+      <text class="name" x="460" y="1338.0">Avaliar na prática</text><text class="detail" x="460" y="1357.0">Execução correta e sem ajuda contínua</text>
+      <path class="flow" d="M460 1372 L460 1412"/>
+      <polygon class="dec" points="460,1412 595.0,1474.0 460,1536 325.0,1474.0"/>
+      <text class="name" x="460" y="1470.0">Executou as tarefas</text><text class="name" x="460" y="1489.0">com autonomia?</text>
+      <path class="flow" d="M460 1536 L460 1584"/>
+      <text class="label" x="470" y="1563.0" text-anchor="start">Sim</text>
+      <rect class="proc" x="295.0" y="1584" width="330" height="60" rx="6"/>
+      <text class="name" x="460" y="1610.0">Registrar o aprendizado validado</text><text class="detail" x="460" y="1629.0">Participantes, tarefas e resultados</text>
+      <path class="flow" d="M460 1644 L460 1698"/>
+      <polygon class="dec" points="460,1698 595.0,1760.0 460,1822 325.0,1760.0"/>
+      <text class="name" x="460" y="1756.0">Suporte pós-migração</text><text class="name" x="460" y="1775.0">foi contratado?</text>
+      <path class="flow" d="M460 1822 L460 1870"/>
+      <text class="label" x="470" y="1849.0" text-anchor="start">Sim</text>
+      <rect class="proc" x="295.0" y="1870" width="330" height="60" rx="6"/>
+      <text class="name" x="460" y="1896.0">Iniciar suporte pós-migração</text><text class="detail" x="460" y="1915.0">Monitoramento automatizado e análise humana</text>
+      <path class="flow" d="M460 1930 L460 1970"/>
+      <rect class="term end" x="315.0" y="1970" width="290" height="56" rx="28.0"/>
+      <text class="name light" x="460" y="1994.0">Fim</text><text class="detail light" x="460" y="2013.0">Encerramento do serviço</text>
+      <rect class="proc alt" x="660.0" y="352.0" width="230" height="60" rx="6"/>
+      <text class="name" x="775" y="378.0">Revisar o planejamento</text><text class="detail" x="775" y="397.0">Ajustar conforme o retorno</text>
+      <path class="flow" d="M595.0 382.0 L660.0 382.0"/>
+      <text class="label" x="627.5" y="373.0" text-anchor="middle">Não</text>
+      <path class="flow" d="M775 352.0 L775 250.0 L625.0 250.0"/>
+      <path class="flow" d="M325.0 754.0 L110 754.0 L110 1760.0 L325.0 1760.0"/>
+      <text class="label" x="217.5" y="745.0" text-anchor="middle">Não</text>
+      <rect class="proc alt" x="660.0" y="1444.0" width="230" height="60" rx="6"/>
+      <text class="name" x="775" y="1470.0">Reforço direcionado</text><text class="detail" x="775" y="1489.0">Revisar dificuldades e repetir</text>
+      <path class="flow" d="M595.0 1474.0 L660.0 1474.0"/>
+      <text class="label" x="627.5" y="1465.0" text-anchor="middle">Não</text>
+      <path class="flow" d="M775 1444.0 L775 1242.0 L625.0 1242.0"/>
+      <path class="flow" d="M595.0 1760.0 L775 1760.0 L775 1998.0 L605.0 1998.0"/>
+      <text class="label" x="685.0" y="1751.0" text-anchor="middle">Não</text>
+      </svg>      <ul class="legend" aria-label="Legenda">
+        <li><svg viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="3" width="32" height="14" rx="7" fill="#174a78"/></svg>Início ou fim</li>
+        <li><svg viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="3" width="32" height="14" rx="2" fill="#fff" stroke="#8ba3bc" stroke-width="2"/></svg>Processo</li>
+        <li><svg viewBox="0 0 34 20" aria-hidden="true"><polygon points="17,1 33,10 17,19 1,10" fill="#fff6e5" stroke="#d3ad62" stroke-width="2"/></svg>Decisão</li>
+        <li><svg viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="3" width="32" height="14" rx="2" fill="#fff6e5" stroke="#d3ad62" stroke-width="2"/></svg>Correção ou reforço</li>
+        <li><svg viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="3" width="32" height="14" rx="4" fill="#f6f9fc" stroke="#9cb7d0" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Subprocesso</li>
+      </ul>
     </section>
+    <p class="footnote">O fluxo representa a contratação integrada; quando os serviços são contratados separadamente, o processo é ajustado ao escopo acordado. A capacitação só é concluída quando os participantes demonstram, na prática, que executam as tarefas previstas com autonomia, usando tarefas compatíveis com o ambiente e o escopo contratados.</p>
   </main>
 </body>
 </html>
