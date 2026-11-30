@@ -4,22 +4,14 @@
 
 A ConfiNuvem adota uma estrutura funcional enxuta, organizada conforme as principais atividades necessárias à operação. As áreas representam responsabilidades de trabalho, não departamentos com equipes exclusivas. Como a empresa está em fase inicial, uma mesma pessoa pode acumular mais de uma função.
 
-```mermaid
-flowchart TD
-    G["Gestão"]
-    G --> C["Comercial"]
-    G --> T["Técnica"]
-    G --> A["Administrativa"]
-    T --> M["Migração e infraestrutura"]
-    T --> S["Monitoramento, segurança e backup"]
-```
+O [organograma funcional](diagramas/organograma.html) apresenta a Gestão no nível superior e as áreas Financeiro, Comercial e Técnica. A área Técnica reúne as responsabilidades de migração e infraestrutura, monitoramento, segurança e backup.
 
 | Área | Responsabilidades principais |
 |---|---|
 | **Gestão** | Planejamento, coordenação das atividades, acompanhamento dos resultados e tomada de decisões. |
+| **Financeiro** | Orçamento, precificação, controle de custos e despesas, fluxo de caixa e acompanhamento dos resultados financeiros. |
 | **Comercial** | Relacionamento com clientes, identificação de necessidades, apresentação dos serviços e alinhamento das propostas. |
 | **Técnica** | Avaliação dos ambientes, planejamento e execução das migrações, infraestrutura, segurança, backup, monitoramento, capacitação e suporte técnico. |
-| **Administrativa** | Organização dos recursos, controles financeiros e apoio administrativo à operação. |
 
 ## Matriz de responsabilidades
 
@@ -41,24 +33,8 @@ A aprovação do plano de migração cabe ao cliente. O Gestor/Coordenador organ
 
 ## Fluxograma do processo de migração
 
-O fluxo abaixo representa uma contratação integrada das etapas de migração. A ConfiNuvem também permite contratar serviços individualmente ou em combinações diferentes; nesses casos, o processo é ajustado ao escopo acordado.
+O [fluxograma de migração e capacitação](diagramas/fluxograma-migracao.html) apresenta o fluxo integrado com símbolos convencionais, decisões condicionais e o subprocesso de capacitação. O processo inclui avaliação do ambiente, planejamento, aprovação pelo cliente, execução e verificação dos resultados.
 
-```mermaid
-flowchart TD
-    A["Início: contratação do serviço integrado"] --> B["Avaliação do ambiente"]
-    B --> C["Elaboração do plano de migração"]
-    C --> D{"Cliente aprovou o planejamento?"}
-    D -->|"Não"| E["Revisar o plano conforme o retorno do cliente"]
-    E --> C
-    D -->|"Sim"| F["Execução da migração"]
-    F --> G["Verificação dos resultados"]
-    G --> H{"Capacitação foi contratada?"}
-    H -->|"Sim"| I["Capacitação da equipe do cliente"]
-    H -->|"Não"| J{"Suporte pós-migração foi contratado?"}
-    I --> J
-    J -->|"Sim"| K["Suporte pós-migração"]
-    J -->|"Não"| L["Encerramento do serviço"]
-    K --> L
-```
+A capacitação aparece como etapa condicional, pois pode ser contratada separadamente. Quando contratada, inclui diagnóstico das necessidades dos colaboradores, planejamento, demonstração das ferramentas, prática assistida e avaliação prática. Caso os participantes ainda não consigam executar as tarefas com autonomia, recebem reforço direcionado e passam por nova avaliação.
 
-O processo segue o [Protocolo de Migração e Atividades-Chave](protocolo-de-migracao-e-atividades-chave.md), que detalha os serviços, suas entregas e as condições de contratação. A capacitação e o suporte pós-migração aparecem como etapas condicionais porque podem ser contratados separadamente.
+O processo segue o [Protocolo de Migração e Atividades-Chave](protocolo-de-migracao-e-atividades-chave.md), que detalha os serviços, suas entregas e as condições de contratação. A capacitação e o suporte pós-migração podem ser contratados separadamente.
