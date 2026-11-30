@@ -36,7 +36,7 @@ O repositório adota Trunk-Based Development: `main` é a única branch permanen
 
 ## Como usar
 
-Os arquivos Markdown são lidos e editados diretamente em qualquer editor de texto. Os diagramas HTML são autocontidos: abra os arquivos de `diagramas/` em um navegador para visualizar, imprimir ou salvar em PDF. Não há dependências externas, instalação ou build.
+Os arquivos Markdown são lidos e editados diretamente em qualquer editor de texto. Os diagramas HTML são autocontidos: baixe os arquivos de `diagramas/` e abra-os localmente em um navegador para visualizar, imprimir ou salvar em PDF. Não há dependências externas, instalação ou build.
 
 ## Equipe
 
