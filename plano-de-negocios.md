@@ -6,7 +6,7 @@ ConfiNuvem
 
 **Slogan:** Confiança na nuvem
 
-**Equipe:** João Augusto Silva de Araújo, Miguel Rodrigo da Silva Normando, Pedro Henrique de Sousa Dantas Gomes e Wesley Trajano Cardoso do Carmo.
+**Equipe:** João Augusto Silva de Araújo, Pedro Henrique de Sousa Dantas Gomes e Wesley Trajano Cardoso do Carmo.
 
 ![Logomarca da ConfiNuvem](imagens/logo-confinuvem.jpg)
 
