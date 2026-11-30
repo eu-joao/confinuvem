@@ -121,10 +121,10 @@ A projeção também incorpora ao custo variável uma reserva proporcional à re
 Custo variável por projeto = R$ 480,00 / 40 h = R$ 12,00 por hora
 ```
 
-### 3.3.5 Custo unitário total (CUT)
+### 3.3.5 Custo unitário da migração (CUT)
 
 ```text
-CUT = custo fixo unitário + custo variável unitário = R$ 24,72 + R$ 12,00 = R$ 36,72 por hora
+CUT da migração = custo fixo unitário + custo variável do projeto por hora = R$ 24,72 + R$ 12,00 = R$ 36,72 por hora
 ```
 
 ### 3.3.6 Taxa de markup
